@@ -28,6 +28,100 @@ GOOGLE_REVIEWS = {}
 HERO_PHOTO = ""
 HERO_PHOTO_ALT = ""
 
+# Pictures made with Higgsfield (AI-generated), shown on the right of every page's hero and in a
+# row of three on the home page. PHOTOS maps a short key to (file, alt text). PAGE_PHOTOS maps a
+# page's address (as in the URL, without the domain) to a key; pages not listed use DEFAULT_PHOTO.
+# To change a page's picture, change its key; to hide them all, set SHOW_PAGE_PHOTOS = False.
+SHOW_PAGE_PHOTOS = True
+_P = "assets/img/photos/"
+PHOTOS = {
+    "strategy": (_P + "strategy-session.webp", "Two marketing consultants planning a digital marketing strategy with growth charts on a laptop"),
+    "web-design": (_P + "website-design.webp", "Web designer working on a responsive website layout across a monitor, laptop and phone"),
+    "seo": (_P + "seo-rankings.webp", "SEO specialist reviewing search results and a rising rankings chart on a laptop"),
+    "ai-search": (_P + "ai-search.webp", "Businesswoman asking an AI assistant a question on her phone in a Harare cafe"),
+    "ads-dashboard": (_P + "ads-dashboard.webp", "Advertising specialist managing online ad campaigns on a laptop dashboard"),
+    "analytics": (_P + "analytics-dashboard.webp", "Analyst presenting website analytics dashboards on a large screen"),
+    "social-content": (_P + "social-media-content.webp", "Content creator filming small business products with a phone and ring light for social media"),
+    "local-seo": (_P + "local-seo.webp", "Bakery owner in Harare showing her business on a map with five-star reviews on her phone"),
+    "ecommerce": (_P + "ecommerce-orders.webp", "Small business owner packing online orders next to a laptop showing an online store"),
+    "whatsapp-chat": (_P + "customer-chat.webp", "Business owner replying to customer chat messages on a phone at a shop counter"),
+    "crm-pipeline": (_P + "sales-pipeline.webp", "Sales team reviewing a lead pipeline board on a large screen"),
+    "cro-testing": (_P + "landing-page-test.webp", "Marketer comparing two versions of a landing page side by side"),
+    "content-writing": (_P + "content-planning.webp", "Writer and photographer planning a content calendar with a laptop and camera"),
+    "site-speed": (_P + "website-speed.webp", "Web developer monitoring website speed and uptime on two monitors"),
+    "video-ads": (_P + "video-ad-shoot.webp", "Videographer filming a short vertical video advert with a phone on a gimbal"),
+    "harare-office": (_P + "harare-workspace.webp", "Desk with a laptop showing growth charts beside a window overlooking Harare"),
+    "diaspora": (_P + "diaspora-shopping.webp", "Zimbabwean living abroad ordering a grocery hamper for family back home on her laptop"),
+    "solar": (_P + "solar-installation.webp", "Solar installer fitting panels on a house roof in Harare"),
+    "school": (_P + "school-enrolment.webp", "Parent and child looking at a school website on a tablet on a school campus"),
+    "lodge": (_P + "lodge-bookings.webp", "Lodge deck near Victoria Falls with a tablet showing a booking page"),
+    "agri": (_P + "agri-supplier.webp", "Farmer in an agricultural supplies store finding the shop on a phone map"),
+    "town-business": (_P + "town-business.webp", "Entrepreneur checking marketing results on her phone on a busy Zimbabwean shopping street"),
+    "industries": (_P + "industries-flatlay.webp", "Laptop with charts surrounded by items from different industries"),
+    "devices": (_P + "website-devices.webp", "Laptop, tablet and phone showing modern business website designs"),
+    "reading": (_P + "reading-guides.webp", "Business owner reading a marketing guide on a tablet in a cafe"),
+}
+DEFAULT_PHOTO = "strategy"
+PAGE_PHOTOS = {
+    "about/": "harare-office",
+    "contact/": "whatsapp-chat",
+    "faq/": "reading",
+    "industries/": "industries",
+    "privacy-policy/": "harare-office",
+    "terms/": "harare-office",
+    "services/": "strategy",
+    "services/digital-marketing/": "strategy",
+    "services/website-development/": "web-design",
+    "services/seo/": "seo",
+    "services/aeo/": "ai-search",
+    "services/paid-ads/": "ads-dashboard",
+    "services/google-analytics/": "analytics",
+    "services/social-media/": "social-content",
+    "services/local-seo/": "local-seo",
+    "services/ecommerce/": "ecommerce",
+    "services/email-whatsapp-marketing/": "whatsapp-chat",
+    "services/lead-generation-crm/": "crm-pipeline",
+    "services/cro/": "cro-testing",
+    "services/content-marketing/": "content-writing",
+    "services/hosting-maintenance/": "site-speed",
+    "services/paid-ads/google-ads/": "ads-dashboard",
+    "services/paid-ads/microsoft-ads/": "seo",
+    "services/paid-ads/chatgpt-ads/": "ai-search",
+    "services/paid-ads/youtube-ads/": "video-ads",
+    "services/paid-ads/programmatic-display/": "devices",
+    "services/paid-ads/meta-ads/": "social-content",
+    "services/paid-ads/whatsapp-ads/": "whatsapp-chat",
+    "services/paid-ads/tiktok-ads/": "video-ads",
+    "services/paid-ads/linkedin-ads/": "crm-pipeline",
+    "portfolio/": "devices",
+    "portfolio/harare-solar-installer-website-google-ads/": "solar",
+    "portfolio/bulawayo-private-school-enrolment-campaign/": "school",
+    "portfolio/victoria-falls-lodge-direct-bookings/": "lodge",
+    "portfolio/diaspora-grocery-hamper-store-ecommerce/": "diaspora",
+    "portfolio/mutare-agricultural-supplier-local-seo/": "agri",
+    "portfolio/harare-accounting-firm-b2b-lead-generation/": "crm-pipeline",
+    "insights/": "reading",
+    "insights/what-is-aeo/": "ai-search",
+    "insights/chatgpt-ads-explained/": "ai-search",
+    "insights/google-analytics-4-checklist/": "analytics",
+    "insights/click-to-whatsapp-ads-guide/": "whatsapp-chat",
+    "insights/local-seo-zimbabwe-google-maps/": "local-seo",
+    "insights/marketing-to-zimbabwean-diaspora/": "diaspora",
+    "locations/": "town-business",
+    "locations/bulawayo/": "town-business",
+    "locations/gweru/": "town-business",
+    "locations/masvingo/": "town-business",
+    "locations/mutare/": "agri",
+    "locations/victoria-falls/": "lodge",
+}
+# The home page keeps its own hero and shows this row of pictures under "What we do":
+# (picture key, label, service page it links to)
+HOME_PHOTOS = [
+    ("web-design", "Websites that win enquiries", "website-development"),
+    ("ads-dashboard", "Paid ads on the major platforms", "paid-ads"),
+    ("social-content", "Social media that sells", "social-media"),
+]
+
 CITIES = ["Harare", "Bulawayo", "Chitungwiza", "Mutare", "Gweru", "Kwekwe", "Kadoma", "Masvingo",
           "Chinhoyi", "Marondera", "Bindura", "Victoria Falls", "Hwange", "Kariba", "Beitbridge",
           "Zvishavane", "Chegutu", "Rusape", "Gwanda", "Lupane"]

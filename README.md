@@ -55,6 +55,17 @@ The home page hero has two optional extras, both set in `_build/content.py`. Reb
 - **Photo:** while `HERO_PHOTO` is empty, the blue circle shows an illustration of enquiries arriving on a phone. To show a real photo instead, such as the owner or a team member (with their permission), put a portrait image in `assets/img/` (a cut-out PNG with a transparent background looks best), set `HERO_PHOTO = "assets/img/hero-photo.png"` and put the person's name and role in `HERO_PHOTO_ALT`.
 - **Google rating:** `GOOGLE_REVIEWS` adds a Google rating row under the hero's three trust points. Leave it empty until the business has real Google reviews. Then enter the real rating, review count and review link, for example `{"rating": "4.9", "count": "38", "url": "https://g.page/r/your-review-link"}`, and update the figures as they change. Never enter made-up or rounded-up numbers.
 
+## Page pictures
+
+Every page except the home page shows a picture on the right of its hero (below the text on phones), and the home page shows a row of three pictures under "What we do". The 25 pictures were AI-generated with Higgsfield and live in `assets/img/photos/` (WebP, 1168×876, 4:3). They're set in `_build/content.py`:
+
+- `PHOTOS` lists each picture's file and alt text. To add one, put a 4:3 WebP in `assets/img/photos/` and add a line.
+- `PAGE_PHOTOS` says which picture each page uses, by its address (for example `"services/seo/"`). Pages not listed use `DEFAULT_PHOTO`.
+- `HOME_PHOTOS` sets the home page row: picture, label and the service page it links to.
+- `SHOW_PAGE_PHOTOS = False` hides them all.
+
+The pictures are illustrations, not photos of the team or of clients. Keep them off anything that would present them as real staff or real client work.
+
 ## Google Analytics
 
 Set `GA_MEASUREMENT_ID` in `_build/content.py` to your GA4 Measurement ID (it looks like `G-XXXXXXXXXX`) and rebuild. The GA4 tag is then added to every page, and these events are sent automatically:

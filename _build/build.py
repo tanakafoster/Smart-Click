@@ -294,12 +294,41 @@ GA_SNIPPET = """<script async src="https://www.googletagmanager.com/gtag/js?id={
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','{{id}}');</script>"""
 
 
+def photo_img(key, lazy=True):
+    src, alt = C.PHOTOS[key]
+    return '<img src="{r}%s" alt="%s" width="1168" height="876"%s decoding="async">' % (
+        esc(src), esc(alt), ' loading="lazy"' if lazy else "")
+
+
+def hero_photo(url_path):
+    """The picture on the right of a page's hero (see PAGE_PHOTOS in content.py)."""
+    if not getattr(C, "SHOW_PAGE_PHOTOS", False):
+        return ""
+    key = C.PAGE_PHOTOS.get(url_path, C.DEFAULT_PHOTO)
+    if key not in C.PHOTOS:
+        raise KeyError("PAGE_PHOTOS[%r] = %r is not in PHOTOS" % (url_path, key))
+    return '<figure class="ph-photo">%s</figure>' % photo_img(key, lazy=False)
+
+
+def home_photos():
+    """Row of three pictures on the home page, each linking to a service (HOME_PHOTOS in content.py)."""
+    if not getattr(C, "SHOW_PAGE_PHOTOS", False) or not getattr(C, "HOME_PHOTOS", None):
+        return ""
+    figs = "".join(
+        '<a class="photo-card reveal" href="%s"><figure>%s<figcaption>%s <span aria-hidden="true">→</span></figcaption></figure></a>'
+        % (url_of(slug), photo_img(key), esc(label))
+        for key, label, slug in C.HOME_PHOTOS)
+    return '\n<section class="section-sm home-photos"><div class="container"><div class="photo-row">%s</div></div></section>\n' % figs
+
+
 def page(path, title, description, body, active="", schemas=None, root=None, index=True, crumbs=None):
     depth = path.count("/")
     if root is None:
         root = "../" * depth
     url_path = path[:-len("index.html")] if path.endswith("index.html") else path
     canonical = C.SITE_URL + "/" + url_path
+    photo = hero_photo(url_path) if "{hero_photo}" in body else ""
+    body = body.replace("{hero_cls}", " has-photo" if photo else "").replace("{hero_photo}", photo)
     schemas = [org_schema()] + (schemas or [])
     if crumbs:
         schemas.append(breadcrumb_schema(crumbs))
@@ -426,8 +455,9 @@ def page_hero(eyebrow, h1, lead, crumbs, buttons=True, extra=""):
     if buttons:
         btns = ('<div class="btn-row"><a class="btn btn-primary" href="{r}contact/index.html">Get a free strategy session</a>'
                 '<a class="btn btn-outline" href="%s" target="_blank" rel="noopener">WhatsApp %s</a></div>' % (wa_link(), C.PHONE_LOCAL))
-    return ('<section class="hero page-hero"><div class="container">%s<span class="eyebrow">%s</span><h1>%s</h1>'
-            '<p class="lead">%s</p>%s%s</div></section>' % (crumb_html, eyebrow, h1, lead, extra, btns))
+    # {hero_cls} and {hero_photo} are filled in by page(), which knows which picture the page uses
+    return ('<section class="hero page-hero{hero_cls}"><div class="container"><div class="ph-copy">%s<span class="eyebrow">%s</span><h1>%s</h1>'
+            '<p class="lead">%s</p>%s%s</div>{hero_photo}</div></section>' % (crumb_html, eyebrow, h1, lead, extra, btns))
 
 
 PROCESS = [
@@ -598,7 +628,7 @@ def build_home():
     </div>
   </div>
 </section>
-
+{{photos}}
 <section class="section bg-dark">
   <div class="container">
     <div class="split">
@@ -687,7 +717,7 @@ def build_home():
   </div>
 </section>
 {{cta}}
-""", check=CHECK_CIRCLE, reviews=reviews, visual=visual, marquee=marquee,
+""", check=CHECK_CIRCLE, reviews=reviews, visual=visual, marquee=marquee, photos=home_photos(),
              core="".join(card_for(s["slug"]) for s in core), spark=icon("sparkles"), nrest=len(rest),
              ads_grid=ads_grid, questions="".join("<li>%s%s</li>" % (icon("message"), q) for q in AI_QUESTIONS),
              principles="".join('<div class="card card-dark reveal"><div class="icon">%s</div><h3>%s</h3><p>%s</p></div>'
