@@ -294,6 +294,26 @@ GA_SNIPPET = """<script async src="https://www.googletagmanager.com/gtag/js?id={
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','{{id}}');</script>"""
 
 
+def fridge_gallery(path):
+    """Strip of three fridge repair photos, added to every page by page()."""
+    g = getattr(C, "FRIDGE_GALLERY", None)
+    if not g or not g.get("photos"):
+        return ""
+    photos = g["photos"]
+    start = sum(ord(ch) for ch in path) % len(photos)
+    pick = [photos[(start + i) % len(photos)] for i in range(min(3, len(photos)))]
+    figs = "".join(
+        '<figure class="fridge-photo reveal"><img src="{r}%s" alt="%s" width="1200" height="671" loading="lazy" decoding="async"></figure>'
+        % (esc(src), esc(alt)) for src, alt in pick)
+    note = '<p class="fridge-note">%s</p>' % esc(g["note"]) if g.get("note") else ""
+    return T("""
+<section class="section-sm fridge-gallery" aria-labelledby="fridge-h"><div class="container">
+  <div class="center"><span class="eyebrow">{{eyebrow}}</span><h2 id="fridge-h">{{heading}}</h2></div>
+  <div class="fridge-grid">{{figs}}</div>
+  {{note}}
+</div></section>""", eyebrow=esc(g.get("eyebrow", "")), heading=esc(g.get("heading", "")), figs=figs, note=note)
+
+
 def page(path, title, description, body, active="", schemas=None, root=None, index=True, crumbs=None):
     depth = path.count("/")
     if root is None:
@@ -338,6 +358,7 @@ def page(path, title, description, body, active="", schemas=None, root=None, ind
 {{header}}
 <main id="main">
 {{body}}
+{{fridge}}
 </main>
 {{footer}}
 <script src="{r}assets/js/main.js" defer></script>
@@ -345,7 +366,7 @@ def page(path, title, description, body, active="", schemas=None, root=None, ind
 </html>
 """, title=esc(full_title), desc=esc(description), canonical=canonical, brand=C.BRAND, site=C.SITE_URL,
              robots="" if index else '<meta name="robots" content="noindex">\n', ga=ga, ld=ld,
-             header=header(active), body=body.replace(C.PHONE_LOCAL, C.PHONE_LOCAL.replace(" ", "&nbsp;")), footer=footer())
+             header=header(active), fridge=fridge_gallery(path), body=body.replace(C.PHONE_LOCAL, C.PHONE_LOCAL.replace(" ", "&nbsp;")), footer=footer())
     html = html.replace("{r}", root)
     out = os.path.join(ROOT, path)
     os.makedirs(os.path.dirname(out), exist_ok=True)

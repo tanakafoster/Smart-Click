@@ -28,6 +28,23 @@ GOOGLE_REVIEWS = {}
 HERO_PHOTO = ""
 HERO_PHOTO_ALT = ""
 
+# Fridge repair photo strip shown near the bottom of every page (AI-generated with Higgsfield).
+# Each page shows three of these, picked by page so neighbouring pages differ.
+# Set FRIDGE_GALLERY = {} to remove the strip from the whole site.
+FRIDGE_GALLERY = {
+    "eyebrow": "Fridge repairs",
+    "heading": "Fridge repair, up close",
+    "note": "Illustrative images.",
+    "photos": [
+        ("assets/img/fridge/technician-testing-fridge.webp", "Technician testing a fridge's cooling system with a multimeter in a Harare kitchen"),
+        ("assets/img/fridge/refrigerant-gauges-compressor.webp", "Refrigerant gauges connected to a fridge compressor"),
+        ("assets/img/fridge/repair-handshake-kitchen.webp", "Technician shaking hands with a homeowner beside a repaired fridge"),
+        ("assets/img/fridge/replacing-door-seal.webp", "Technician replacing the door seal on a stainless steel fridge"),
+        ("assets/img/fridge/shop-display-fridge-repair.webp", "Technician repairing a glass-door drinks fridge in a shop"),
+        ("assets/img/fridge/workshop-compressor-test.webp", "Two technicians testing a fridge compressor in a workshop"),
+    ],
+}
+
 CITIES = ["Harare", "Bulawayo", "Chitungwiza", "Mutare", "Gweru", "Kwekwe", "Kadoma", "Masvingo",
           "Chinhoyi", "Marondera", "Bindura", "Victoria Falls", "Hwange", "Kariba", "Beitbridge",
           "Zvishavane", "Chegutu", "Rusape", "Gwanda", "Lupane"]
