@@ -52,7 +52,7 @@
    "Map visibility for installer searches across the target suburbs",
    "Number and recency of genuine Google reviews"
   ],
-  "description": "Example project: how we would win more solar quote requests in Harare with a faster website, Google Ads and a stronger Google Maps listing."
+  "description": "Example project: how we would win more solar quote requests in Harare with a faster website, Google Ads and a stronger Google Maps business listing."
  },
  {
   "slug": "bulawayo-private-school-enrolment-campaign",
@@ -107,7 +107,8 @@
    "Enquiries that go on to applications and assessments",
    "Applications that become confirmed places"
   ],
-  "description": "Example project: how we would help a Bulawayo private school fill its January intake with Meta ads, intake pages and fast WhatsApp follow-up."
+  "description": "Example project: how we would help a Bulawayo private school fill its January intake with Meta ads, intake pages and fast WhatsApp follow-up.",
+  "seo_title": "Example project: School enrolment campaign, Bulawayo"
  },
  {
   "slug": "victoria-falls-lodge-direct-bookings",
@@ -217,7 +218,8 @@
    "Revenue from email and WhatsApp flows",
    "Cost to win a first order, against the value of repeat orders"
   ],
-  "description": "Example project: an online grocery and hamper store for Zimbabweans abroad, with a trusted checkout, delivery updates and WhatsApp automation."
+  "description": "Example project: an online grocery and hamper store for Zimbabweans abroad, with a trusted checkout, delivery updates and WhatsApp automation.",
+  "seo_title": "Example project: Diaspora grocery e-commerce store, Harare"
  },
  {
   "slug": "mutare-agricultural-supplier-local-seo",
@@ -271,7 +273,8 @@
    "WhatsApp enquiries started from the website and profile",
    "Genuine Google reviews gained each month"
   ],
-  "description": "Example project: how we would help a Mutare farm supplier reach Manicaland farmers with local SEO, Google Business Profile and seasonal guides."
+  "description": "Example project: how we would help a Mutare farm supplier reach Manicaland farmers with local SEO, Google Business Profile and seasonal guides.",
+  "seo_title": "Example project: Agricultural supplier local SEO, Mutare"
  },
  {
   "slug": "harare-accounting-firm-b2b-lead-generation",
