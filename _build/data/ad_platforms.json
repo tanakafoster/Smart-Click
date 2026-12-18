@@ -83,7 +83,9 @@
    "youtube-ads",
    "google-analytics",
    "cro"
-  ]
+  ],
+  "answer_q": "How does Google Ads management work?",
+  "answer": "We set up and run your Google Ads campaigns (Search, Performance Max, Demand Gen, Display and Shopping) aimed at Zimbabwe or diaspora markets, track the calls, WhatsApp chats and enquiries each keyword and ad brings in, and adjust bids, keywords and ads every week. Your ad spend is paid directly to Google, from an account in your business's name."
  },
  {
   "slug": "microsoft-ads",
@@ -169,7 +171,9 @@
    "google-ads",
    "aeo",
    "google-analytics"
-  ]
+  ],
+  "answer_q": "What is Microsoft Advertising (Bing Ads)?",
+  "answer": "Microsoft Advertising, formerly Bing Ads, shows search ads on Bing and on partner sites such as Yahoo, AOL and DuckDuckGo, and eligible campaigns can appear in Microsoft Copilot. It reaches people who search outside Google, so we run it alongside your Google Ads. We confirm the account set-up and billing route for Zimbabwe-based businesses with Microsoft before launch."
  },
  {
   "slug": "chatgpt-ads",
@@ -256,7 +260,9 @@
    "aeo",
    "google-ads",
    "microsoft-ads"
-  ]
+  ],
+  "answer_q": "Who can run ChatGPT ads?",
+  "answer": "As of November 2026, OpenAI sells ChatGPT ads only in certain countries, and Zimbabwe isn't one of them: Zimbabwe-registered businesses can't buy them, and they aren't shown to people in Zimbabwe. Diaspora brands registered in an eligible country can. For them we prepare tracking, landing pages and creative and manage the campaigns. For everyone else, our AEO service works on how ChatGPT describes you."
  },
  {
   "slug": "youtube-ads",
@@ -342,7 +348,9 @@
    "google-ads",
    "programmatic-display",
    "content-marketing"
-  ]
+  ],
+  "answer_q": "Who should use YouTube ads in Zimbabwe?",
+  "answer": "YouTube ads suit businesses with something worth showing, such as lodges, schools, property developments, solar installations and restaurants. They're bought through Google Ads and can reach viewers in Zimbabwe and in diaspora markets such as South Africa, the UK, the US and Australia. We plan, script and run the campaigns, then track whether viewers visit, call, message or buy."
  },
  {
   "slug": "programmatic-display",
@@ -428,7 +436,9 @@
    "google-ads",
    "youtube-ads",
    "meta-ads"
-  ]
+  ],
+  "answer_q": "What are display and programmatic ads?",
+  "answer": "Display ads are banner and image ads shown on the websites and apps your customers already use, and retargeting shows them again to people who visited your site without getting in touch. Programmatic advertising buys that space automatically through auctions. For most campaigns in Zimbabwe we use Google's Display Network and YouTube, and arrange specialist programmatic platforms case by case."
  },
  {
   "slug": "meta-ads",
@@ -514,7 +524,9 @@
    "whatsapp-ads",
    "social-media",
    "google-analytics"
-  ]
+  ],
+  "answer_q": "Why advertise on Facebook and Instagram in Zimbabwe?",
+  "answer": "Facebook and Instagram are where many Zimbabweans discover local businesses, compare prices and send a first message, so Meta ads suit shops, restaurants, salons, schools, solar installers, car dealers and online stores. We build campaigns in Meta Ads Manager, choose the objective, audience, placements and creative for each goal, and track the forms, chats and sales each ad brings in."
  },
  {
   "slug": "whatsapp-ads",
@@ -600,7 +612,9 @@
    "email-whatsapp-marketing",
    "lead-generation-crm",
    "meta-ads"
-  ]
+  ],
+  "answer_q": "What are WhatsApp ads?",
+  "answer": "WhatsApp ads come in two kinds. Click-to-WhatsApp ads run on Facebook and Instagram and open a chat with your business in one tap. Status ads appear between the updates people watch on WhatsApp itself, where Meta offers them. Both suit buyers who would rather ask on WhatsApp than fill in a form, and both need fast replies and follow-up to turn chats into sales."
  },
  {
   "slug": "tiktok-ads",
@@ -687,7 +701,9 @@
    "social-media",
    "meta-ads",
    "youtube-ads"
-  ]
+  ],
+  "answer_q": "Can a Zimbabwean brand run TikTok ads for diaspora markets?",
+  "answer": "Yes, through the right account. TikTok doesn't offer self-serve ad accounts to businesses registered in Zimbabwe, so we run TikTok campaigns for diaspora and international brands through an ad account the business holds in a supported country such as South Africa, the UK, the US or Australia. We don't currently offer TikTok ads aimed at people in Zimbabwe."
  },
  {
   "slug": "linkedin-ads",
@@ -773,6 +789,8 @@
    "lead-generation-crm",
    "content-marketing",
    "google-ads"
-  ]
+  ],
+  "answer_q": "When are LinkedIn ads worth it?",
+  "answer": "LinkedIn ads are worth considering when your buyers are a small, specific group you can describe by job title, seniority, industry or employer, such as decision-makers in mining, engineering, ICT or professional services. They suit B2B suppliers, law and accounting firms, recruiters and colleges selling professional courses. We check billing, targeting and audience size for your market before you commit budget."
  }
 ]

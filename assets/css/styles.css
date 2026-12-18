@@ -645,3 +645,4 @@ a.service-card .more { margin-top: auto; padding-top: 16px; align-self: flex-sta
 .prose .answer-box { margin: 0 0 36px; }
 .prose .answer-box h2 { margin-top: 0; font-size: clamp(1.25rem, 2.2vw, 1.5rem); }
 @media (max-width: 640px) { .answer-box { padding: 22px 20px; } }
+.prose .sources li { font-size: .95rem; color: var(--muted); }

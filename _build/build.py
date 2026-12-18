@@ -989,9 +989,10 @@ def build_service(s, parent=None):
 
 
 def guides_for(slug):
-    """Insights articles that list this page's slug in their "related" list, and industry pages that list it in
-    "link_from" (any service, platform, city, example project or article slug)."""
-    arts = [a["slug"] for a in C.ARTICLES if slug in a.get("related", []) and a["slug"] != slug]
+    """Insights articles that list this page's slug in "related" or "link_from", and industry pages that list it in
+    "link_from" (any service, platform, city, example project or article slug, or "industries" for the index)."""
+    arts = [a["slug"] for a in C.ARTICLES
+            if (slug in a.get("related", []) or slug in a.get("link_from", [])) and a["slug"] != slug]
     inds = [i["slug"] for i in C.INDUSTRY_PAGES if slug in i.get("link_from", [])]
     return arts, inds
 
@@ -1146,12 +1147,13 @@ def build_insights_index():
     body = page_hero("Insights", "Guides and ideas for <span class=\"hl\">growing online in Zimbabwe</span>",
                      "Practical, plain-English articles on search, AI, advertising, analytics and websites, written for Zimbabwean businesses.",
                      [("Insights", None)], buttons=False)
+    newest_first = sorted(C.ARTICLES, key=lambda a: a.get("date", TODAY), reverse=True)  # stable: same-day guides keep their order
     body += T("""
 <section class="section"><div class="container">
   <h2 class="sr-only">Latest articles</h2>
   <div class="grid grid-3">{{cards}}</div>
 </div></section>
-{{cta}}""", cards="".join(article_card(a) for a in C.ARTICLES), cta=cta_band())
+{{cta}}""", cards="".join(article_card(a) for a in newest_first), cta=cta_band())
     m = page_meta("insights/", "Insights | Digital Marketing Guides for Zimbabwe",
                   "Articles and guides from Smart Click Media on SEO, AEO, paid ads, Google Analytics, WhatsApp marketing and websites for Zimbabwean businesses.")
     page("insights/index.html", m["title"], m["description"], body, "insights", crumbs=[("Home", ""), ("Insights", "insights/")])
@@ -1174,6 +1176,12 @@ def build_article(a):
     answer = ""
     if a.get("answer_q") and a.get("answer"):
         answer = '<div class="answer-box"><h2>%s</h2><p>%s</p></div>\n    ' % (a["answer_q"], a["answer"])
+    sources = ""
+    if a.get("sources"):  # each source is {"name", "url"} or just a URL
+        items = [(u, re.sub(r"^https?://(www\.)?|[?#].*$", "", u)) if isinstance(u, str) else (u["url"], u["name"])
+                 for u in a["sources"]]
+        sources = ('\n    <h2>Sources</h2>\n    <ul class="sources">%s</ul>' % "".join(
+            '<li><a href="%s" rel="noopener">%s</a></li>' % (esc(u), esc(n)) for u, n in items))
     more = [x for x in a.get("more", []) if x != a["slug"]]
     more_html = ""
     if more:
@@ -1186,7 +1194,7 @@ def build_article(a):
 <section class="section"><div class="container">
   <article class="prose article-body">
     {{answer}}<p class="article-intro">{{intro}}</p>
-    {{body}}
+    {{body}}{{sources}}
   </article>
 </div></section>
 {{faq}}
@@ -1195,7 +1203,8 @@ def build_article(a):
   <div class="grid grid-3" style="margin-top:40px">{{related}}</div>
 </div></section>
 {{more}}
-{{cta}}""", answer=answer, intro=a["intro"], body=a["body"], faq=faq_html, related=related, more=more_html, cta=cta_band())
+{{cta}}""", answer=answer, intro=a["intro"], body=a["body"], sources=sources, faq=faq_html, related=related, more=more_html,
+              cta=cta_band())
     url = "insights/%s/" % a["slug"]
     share = share_image(url, True)
     ld = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": a["title"], "description": a["description"],

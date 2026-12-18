@@ -151,6 +151,8 @@ SERVICES = [
         "core": True,
         "short": "One joined-up growth plan across search, social, ads, email and your website, built around sales, not likes.",
         "title": "Digital Marketing Strategy & Management in Zimbabwe",
+        "answer_q": "What is digital marketing management?",
+        "answer": "Digital marketing management means one team plans and runs all your online marketing (search, social media, paid ads, email, WhatsApp and your website) as a single plan with one goal: more enquiries and sales. We set targets, track every enquiry back to where it came from, cut what doesn't work and report in plain English every month.",
         "h1": "Digital marketing that turns Zimbabwean attention into <span class=\"hl\">paying customers</span>",
         "intro": "Most businesses don't need more posts. They need a plan that connects every channel to one number: revenue. We build and run that plan for businesses of any size, anywhere in Zimbabwe.",
         "problems": [
@@ -190,6 +192,8 @@ SERVICES = [
         "core": True,
         "short": "Fast, mobile-first websites that load on any network in Zimbabwe and are built to win enquiries.",
         "title": "Website Design & Development Agency in Harare, Zimbabwe",
+        "answer_q": "What makes a good business website in Zimbabwe?",
+        "answer": "A good business website in Zimbabwe loads quickly on mobile data, reads clearly on a small screen and makes it easy to call, send a WhatsApp message or buy. It explains what you do, who it's for and why you're a safe choice, and it's built with clean code and solid SEO foundations so Google and AI tools understand it.",
         "h1": "Websites built to <span class=\"hl\">sell</span>, not just sit there looking pretty",
         "intro": "In Zimbabwe, most of your visitors will arrive on a smartphone, and many will be paying for every megabyte. Your website has to load quickly, read clearly on a small screen and make calling, messaging on WhatsApp or buying effortless. That's what we design and build.",
         "problems": [
@@ -229,6 +233,8 @@ SERVICES = [
         "core": True,
         "short": "Help your business rank higher on Google for the searches your customers make.",
         "title": "SEO Agency in Harare | Search Engine Optimisation Zimbabwe",
+        "answer_q": "How does SEO help a Zimbabwean business get found on Google?",
+        "answer": "SEO (search engine optimisation) helps your website rank higher on Google for the searches your customers make, such as \"solar installers Zimbabwe\". We research the terms buyers use, fix technical problems, improve each page, publish content that answers real questions and earn links from relevant sites, then report rankings, traffic, leads and every task done each month.",
         "h1": "Get found on Google when Zimbabweans search for <span class=\"hl\">what you sell</span>",
         "intro": "When someone in Harare types \"best plumber near me\" or \"solar installers Zimbabwe\", the top few results take most of the clicks. We aim to get you there with careful, measurable, unglamorous work, done properly every month.",
         "problems": [
@@ -268,6 +274,8 @@ SERVICES = [
         "core": True,
         "short": "Help ChatGPT, Gemini, Copilot, Perplexity and Google's AI find, understand and recommend your business.",
         "title": "AEO Agency in Zimbabwe | ChatGPT & AI Search Optimisation",
+        "answer_q": "How does AEO help AI assistants recommend your business?",
+        "answer": "AEO, or Answer Engine Optimisation, makes your business easy for ChatGPT, Gemini, Microsoft Copilot, Perplexity and Google's AI Overviews to find, describe correctly and recommend. It means the same business facts everywhere, a good reputation beyond your website, clear question-and-answer content and settings that let AI crawlers in, with the same buyer questions re-checked every month.",
         "h1": "Make your business easy for AI assistants to <span class=\"hl\">recommend</span>",
         "intro": "More and more people ask ChatGPT, Gemini, Microsoft Copilot or Perplexity to suggest a supplier, or read Google's AI answers, instead of scrolling through search results. Answer Engine Optimisation (AEO) is the work of helping those answers mention your business, describe it correctly and send people your way.",
         "problems": [
@@ -307,6 +315,8 @@ SERVICES = [
         "core": True,
         "short": "Google, YouTube, Meta, WhatsApp, LinkedIn and Microsoft ads, plus TikTok and ChatGPT ads for diaspora campaigns, planned and managed by one team and judged on the customers they bring in.",
         "title": "Paid Ads Agency in Harare | Google, Meta, YouTube & LinkedIn",
+        "answer_q": "Which ad platforms can a Zimbabwean business advertise on?",
+        "answer": "Businesses based in Zimbabwe can advertise on Google Search and YouTube, on Facebook and Instagram, and with Click-to-WhatsApp ads, among others. LinkedIn and Microsoft Advertising should be checked for each business and market. TikTok and ChatGPT ads are only open to brands registered in countries where those platforms sell ads, so we use them for diaspora campaigns.",
         "h1": "Advertising on the platforms your customers use, <span class=\"hl\">managed as one plan</span>",
         "intro": "From Google search and YouTube to Facebook, Instagram, WhatsApp, LinkedIn, Microsoft Bing, TikTok and the new ad placements in AI assistants such as ChatGPT, we plan, build and manage paid campaigns for Zimbabwean businesses and for brands reaching Zimbabweans abroad. Platforms differ in the countries they serve, so we confirm what is open to your business and your target markets before you spend, then track every campaign through to enquiries and sales.",
         "problems": [
@@ -346,6 +356,8 @@ SERVICES = [
         "core": True,
         "short": "Google Analytics 4, Tag Manager and conversion tracking set up properly, so you can see which marketing brings in customers.",
         "title": "Google Analytics 4 (GA4) Set-up & Tracking in Zimbabwe",
+        "answer_q": "Why set up Google Analytics 4 properly?",
+        "answer": "Because a basic GA4 install mostly counts visits. Set up properly, with Google Tag Manager and key events for forms, WhatsApp clicks, calls and sales, Google Analytics 4 shows which channels, campaigns and pages bring you customers, shares conversions with Google Ads and Meta, and gives you a dashboard you can act on every month.",
         "h1": "See exactly which marketing <span class=\"hl\">brings you customers</span>",
         "intro": "Google Analytics 4 is free and powerful, but many installs are missing the things that matter most: enquiries, WhatsApp chats, calls and sales. We set up GA4 and Google Tag Manager properly, connect them to your ad accounts, and turn the numbers into reports you can act on.",
         "problems": [
@@ -384,6 +396,8 @@ SERVICES = [
         "description": "Social media management from Harare: strategy, content, community management and social listening across Facebook, Instagram, TikTok and LinkedIn.",
         "short": "Strategy, content, community management and social listening across Facebook, Instagram, TikTok and LinkedIn.",
         "title": "Social Media Management Agency in Harare, Zimbabwe",
+        "answer_q": "What does social media management include?",
+        "answer": "Social media management covers your organic presence: a strategy for which platforms to use and what to say, a monthly calendar of photos, short videos and posts, replies to comments and messages, social listening and competitor benchmarking. Paid social ads are a separate service, though the two work best together. We report on reach, engagement and, above all, enquiries.",
         "h1": "Social media that builds a brand <span class=\"hl\">and</span> brings in business",
         "intro": "Many Zimbabweans use WhatsApp, Facebook, TikTok and Instagram every day. We help you show up there with a clear voice, content people actually want to watch, and a plan for turning followers into customers.",
         "problems": [
@@ -421,6 +435,8 @@ SERVICES = [
         "description": "Google Business Profile and local SEO for Zimbabwean businesses: accurate listings, genuine reviews and location pages that help nearby customers find you.",
         "short": "Show up on Google Maps and \"near me\" searches in Harare, Bulawayo and every town you serve.",
         "title": "Local SEO & Google Business Profile Optimisation | Zimbabwe",
+        "answer_q": "What is local SEO?",
+        "answer": "Local SEO helps your business appear when people nearby search Google Maps or type \"near me\". It covers a complete, accurate Google Business Profile, a steady flow of genuine reviews, the same name, address and phone number on every directory, pages for each town you serve and local links. For many local businesses it's a sensible first step.",
         "h1": "Get found by people searching nearby on <span class=\"hl\">Google Maps</span>",
         "intro": "When someone searches \"pharmacy near me\" in Avondale or \"car hire Victoria Falls\", Google shows a map with three businesses. Local SEO is how you compete for one of those three spots, and for many local businesses it's a sensible first step.",
         "problems": [
@@ -458,6 +474,8 @@ SERVICES = [
         "description": "Online stores for Zimbabwean retailers, with local and international payments, delivery zones, product ads and automated email and WhatsApp follow-up.",
         "short": "Online stores with local payments, plus the ads, emails and automations that make them profitable.",
         "title": "E-commerce Website Development & Marketing | Zimbabwe",
+        "answer_q": "What does an e-commerce agency do for a Zimbabwean online store?",
+        "answer": "We design and build WooCommerce and Shopify stores for mobile shoppers, connect local payment options such as mobile money and cards, plus international gateways for diaspora buyers, and set up delivery zones. Then we bring in profitable traffic with Shopping and social ads, and use email and WhatsApp automations to turn first orders into repeat orders.",
         "h1": "Online stores that <span class=\"hl\">sell every day</span>, not just on launch day",
         "intro": "We build online stores for Zimbabwean retailers and brands, connect local and international payment options, and then focus on what really decides success: bringing in profitable traffic and getting customers to come back for a second and third order.",
         "problems": [
@@ -484,6 +502,7 @@ SERVICES = [
             ("Which platform is best for an online store in Zimbabwe?", "WooCommerce (on WordPress) gives the most flexibility for local payment options. Shopify is great for brands selling regionally or internationally. We'll recommend the right fit for you."),
             ("Can customers pay with mobile money?", "Yes, we can integrate locally available payment gateways that support mobile money and cards, depending on your bank and provider."),
             ("Can you help me sell to Zimbabweans abroad?", "Yes. Diaspora-focused stores, for groceries, hampers, building materials and gifts, are a big opportunity, and we know how to market them."),
+            ("Do I need an online store, or is selling on WhatsApp enough?", "Many Zimbabwean businesses start by selling on WhatsApp and social media, and that can work well. An online store helps when you have many products, want customers to order and pay at any hour, sell to diaspora buyers who expect to check out by card, or want to run Shopping ads. We'll tell you honestly whether you're ready for one."),
         ],
         "related": ["website-development", "email-whatsapp-marketing", "cro"],
     },
@@ -495,6 +514,8 @@ SERVICES = [
         "description": "Email and WhatsApp marketing for Zimbabwean businesses: lead nurturing, newsletters and automated follow-up, sent only to people who have opted in.",
         "short": "Newsletters, lead nurturing and automated WhatsApp and email flows that follow up every lead for you.",
         "title": "Email Marketing & WhatsApp Marketing Automation | Zimbabwe",
+        "answer_q": "How do email and WhatsApp marketing help you follow up leads?",
+        "answer": "Most leads aren't ready to buy the first time they get in touch. Automated email and WhatsApp messages keep you in mind, answer common questions and nudge people towards a decision, without your team chasing each one by hand. We set up the sequences, newsletters and WhatsApp Business tools, and only message people who have opted in.",
         "h1": "Follow up with every lead, <span class=\"hl\">automatically</span>",
         "intro": "Most leads aren't ready to buy the first time they contact you. Email and WhatsApp automations keep you top of mind, answer common questions and nudge people towards a sale, without your team chasing every single one by hand.",
         "problems": [
@@ -532,6 +553,8 @@ SERVICES = [
         "description": "Lead generation and CRM set-up for Zimbabwean businesses: every enquiry from ads, calls, WhatsApp and forms in one place, followed up and tracked.",
         "short": "Lead-gen systems, call tracking and CRM set-up (such as Pipedrive or HubSpot) that connect marketing to sales.",
         "title": "Lead Generation & CRM Set-up for Zimbabwean Businesses",
+        "answer_q": "What is lead generation and CRM set-up?",
+        "answer": "Lead generation brings in enquiries from people likely to buy, and a CRM (customer relationship management system) makes sure your team follows every one up. We run the campaigns, add call tracking and set up a CRM such as Pipedrive, HubSpot or Zoho, so leads from ads, calls, WhatsApp and forms land in one place and can be tracked to closed deals.",
         "h1": "Fill your sales pipeline, then <span class=\"hl\">close more of it</span>",
         "intro": "Leads are only valuable if your team can follow them up and close them. We build lead generation systems and set up CRMs, so every enquiry from every channel lands in one place and nothing slips through the cracks.",
         "problems": [
@@ -569,6 +592,8 @@ SERVICES = [
         "description": "Conversion rate optimisation for Zimbabwean websites: UX audits, A/B tests, shorter forms and faster pages that turn more visitors into enquiries.",
         "short": "UX audits and A/B testing that turn more of your existing visitors into customers.",
         "title": "Conversion Rate Optimisation (CRO) & UX Audits | Zimbabwe",
+        "answer_q": "What is conversion rate optimisation (CRO)?",
+        "answer": "Conversion rate optimisation is the work of turning more of your existing visitors into enquiries or sales. We study analytics, heatmaps and recordings to find where people drop off, fix the biggest problems first, such as slow pages, unclear offers or long forms, and test changes properly so you know what really works before rolling them out.",
         "h1": "Turn more of your visitors into <span class=\"hl\">paying customers</span>",
         "intro": "If twice as many of your visitors got in touch, your marketing would deliver twice the results for the same spend. Conversion rate optimisation finds what stops visitors from taking action and fixes it, using real behaviour data rather than guesswork.",
         "problems": [
@@ -594,6 +619,8 @@ SERVICES = [
         "faqs": [
             ("What's a good conversion rate?", "It varies by industry and offer, but many sites convert only 1 to 3 per cent of visitors. Small improvements to that number can make a big difference to revenue."),
             ("Do I need lots of traffic for CRO?", "A/B testing works best with steady traffic, but smaller sites still gain from UX audits and simple, well-tested fixes."),
+            ("How long does an A/B test take?", "Long enough to collect a fair amount of data across full weeks, usually at least two, so the result isn't down to chance or one busy weekend. Sites with less traffic need longer tests or bolder changes, which is why we sometimes recommend simple, well-reasoned fixes instead of formal tests."),
+            ("Will CRO help my paid ads?", "Yes. You pay for each ad click whether or not the visitor gets in touch, so landing pages that turn more clicks into enquiries make every dollar of ad spend go further. That's why we often look at your landing pages before recommending a bigger ad budget."),
         ],
         "related": ["website-development", "google-analytics", "paid-ads"],
     },
@@ -605,6 +632,8 @@ SERVICES = [
         "description": "Content marketing and link building for Zimbabwean businesses: articles, guides, video scripts and digital PR that answer buyers' questions and earn links.",
         "short": "Articles, guides, video scripts and digital PR that build authority with Google, AI and your buyers.",
         "title": "Content Marketing & Link Building Agency | Zimbabwe",
+        "answer_q": "What are content marketing and link building?",
+        "answer": "Content marketing means publishing useful articles, guides, page copy and video scripts that answer your buyers' questions clearly and completely. Link building, through digital PR and outreach, earns mentions and links from respected websites. Together they build your authority with Google, AI assistants and buyers, so your pages can rank, be cited and bring in enquiries over time.",
         "h1": "Content that earns <span class=\"hl\">trust, rankings and links</span>",
         "intro": "Useful content answers your customers' questions clearly and completely, and that is what both Google and AI assistants reward. We plan, write and promote content that builds your authority and brings in buyers.",
         "problems": [
@@ -630,6 +659,8 @@ SERVICES = [
         "faqs": [
             ("Do you use AI to write content?", "We use AI tools to speed up research, but every piece is planned, written and edited by people who know your industry. Thin, generic AI content doesn't rank or win trust."),
             ("How many articles do I need each month?", "Quality beats volume. For most businesses, a few genuinely excellent pieces a month outperform many short, shallow posts."),
+            ("What is link building, and is it safe?", "Link building means earning links to your website from other sites, which helps Google and AI tools judge how much to trust you. Earned through useful content, digital PR, partnerships and relevant directories, it's safe. Buying links or joining link schemes breaks Google's spam policies and can harm your rankings, so our link building focuses on earning them."),
+            ("Can content help us appear in AI answers?", "It can help. AI assistants such as ChatGPT, Gemini and Google's AI Overviews tend to draw on clear, trustworthy pages that answer questions directly. Content that does that, with accurate facts about your business, gives them something reliable to cite, though no one can guarantee that an AI tool will mention you."),
         ],
         "related": ["seo", "aeo", "social-media"],
     },
@@ -641,6 +672,8 @@ SERVICES = [
         "description": "Website hosting, backups, updates, security and speed optimisation for Zimbabwean businesses, so your website stays fast, safe and online every day.",
         "short": "Secure hosting, backups, updates and speed optimisation to keep your website fast, safe and online.",
         "title": "Website Hosting, Maintenance & Speed Optimisation | Zimbabwe",
+        "answer_q": "What does website hosting and maintenance include?",
+        "answer": "Our hosting and maintenance service covers fast managed hosting with SSL, regular off-site backups, core, theme and plugin updates, malware scanning and firewall protection, speed optimisation, uptime monitoring and small content edits each month. It keeps your website fast, secure and online, with someone responsible when something breaks, and we can take over a site someone else built.",
         "h1": "A fast, secure website <span class=\"hl\">you never have to worry about</span>",
         "intro": "A slow, hacked or broken website costs you customers every hour it's down. We host, back up, update and speed up websites for Zimbabwean businesses, so yours stays fast and online.",
         "problems": [
@@ -666,6 +699,8 @@ SERVICES = [
         "faqs": [
             ("Can you take over a website someone else built?", "Yes. We'll audit it first, then take over hosting and maintenance, or recommend a rebuild if it's beyond saving."),
             ("Will moving hosting affect my email?", "We'll plan any move carefully, including your domain and email settings, so nothing gets lost."),
+            ("Why is my website slow on mobile data?", "Common causes are large images, too many plugins and scripts, overloaded hosting and no caching. We measure your key pages, compress images, add caching, remove code you don't need and move the site to faster hosting if the server is the problem, then check the results again on a phone."),
+            ("What happens if my website goes down?", "Uptime monitoring alerts us automatically when your site stops responding, so we can find the cause and fix it, whether it's the server, an expired domain or SSL certificate, or a faulty update. Regular off-site backups mean the site can be restored if something goes badly wrong."),
         ],
         "related": ["website-development", "cro", "seo"],
     },
