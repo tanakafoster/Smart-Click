@@ -908,6 +908,24 @@ def platforms_section():
 </section>""", groups="".join(groups))
 
 
+def examples_section(s, limit=3):
+    """Up to three example projects that use a service, those where it is the main service first."""
+    items = [p for p in C.PORTFOLIO if s["slug"] in p["services"]]
+    items.sort(key=lambda p: p["services"].index(s["slug"]))
+    if not items:
+        return ""
+    return T("""
+<section class="section">
+  <div class="container">
+    <div class="center"><span class="eyebrow">Example projects</span><h2>How we would use {{lname}}</h2>
+    <p class="lead">These are example projects, not past client work: they show how we would plan and deliver {{lname}} for businesses like these.</p></div>
+    <div class="grid {{cols}}" style="margin-top:44px">{{cards}}</div>
+    <p class="center" style="margin-top:28px"><a class="btn btn-dark" href="{r}portfolio/index.html">See all example projects</a></p>
+  </div>
+</section>""", lname=lower_name(s), cols="grid-2" if len(items[:limit]) == 2 else "grid-3",
+             cards="".join(portfolio_card(p) for p in items[:limit]))
+
+
 def build_service(s, parent=None):
     included = "".join('<div class="card reveal"><div class="icon">%s</div><h3>%s</h3><p>%s</p></div>'
                        % (icon("check"), t, d) for t, d in s["included"])
@@ -980,7 +998,8 @@ def build_service(s, parent=None):
 {{cta}}
 """, problems=problems, tel=C.PHONE_TEL, phone=C.PHONE_LOCAL, included=included,
               inc_title=s.get("included_title") or "Our %s service" % lower_name(s), lname=lower_name(s), name=lower_name(s)[:1].upper() + lower_name(s)[1:],
-              steps=steps_html(s["steps"]), faq=faq_block(s["faqs"]), related=related, guides=guides_section(s["slug"]),
+              steps=steps_html(s["steps"]), faq=faq_block(s["faqs"]), related=related,
+              guides=guides_section(s["slug"]) + ("" if parent else examples_section(s)),
               cta=cta_band("Let's talk about %s for your business" % lower_name(s)))
     url = path[:-len("index.html")]
     area = [{"@type": "Country", "name": c} for c in s["area_served"]] if s.get("area_served") else None
