@@ -1,4 +1,9 @@
 /* Smart Click Media — main stylesheet (sky blue and navy theme) */
+/* Fonts are served from this site (assets/fonts/, SIL Open Font License), so pages don't wait on another server */
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("../fonts/inter-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("../fonts/inter-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Lexend"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("../fonts/lexend-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Lexend"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("../fonts/lexend-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 :root {
   --ink: #0f1d3a;
   --ink-2: #22324f;
@@ -188,6 +193,7 @@ ul { padding-left: 1.2em; }
 .hero-copy { padding: 0 0 110px; max-width: 640px; }
 .hero-home h1 { font-size: clamp(2.5rem, 5vw, 4.6rem); line-height: 1.04; letter-spacing: -.03em; margin-bottom: 30px; }
 .hero-home h1 .ln { display: block; }
+.h1-kicker { display: block; font-family: var(--font); font-size: clamp(.8rem, 1vw, .9rem); font-weight: 700; line-height: 1.4; letter-spacing: .14em; text-transform: uppercase; color: var(--brand); margin-bottom: 18px; }
 .hero-sub { font-size: clamp(1.08rem, 1.3vw, 1.18rem); line-height: 1.55; color: #e3edf8; max-width: 560px; margin-bottom: 38px; text-wrap: pretty; }
 .hero-cta .btn { box-shadow: 0 0 0 12px rgba(255, 255, 255, .05), 0 16px 36px rgba(3, 8, 20, .35); }
 .hero-trust { list-style: none; display: flex; flex-wrap: nowrap; align-items: center; width: max-content; padding: 0; margin: 52px 0 0; }
@@ -346,10 +352,15 @@ a.service-card .more { margin-top: auto; padding-top: 16px; align-self: flex-sta
 
 /* Locations */
 .cities { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 26px; }
-.cities span { padding: 9px 16px; border-radius: 999px; background: #fff; border: 1px solid var(--line); font-weight: 600; font-size: .92rem; }
+.cities span, .cities a { padding: 9px 16px; border-radius: 999px; background: #fff; border: 1px solid var(--line); font-weight: 600; font-size: .92rem; }
 .cities span.hq { background: var(--brand); border-color: var(--brand); color: var(--navy); }
 .bg-dark .cities span { background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .14); color: var(--on-dark); }
 .bg-dark .cities span.hq { background: var(--brand); border-color: var(--brand); color: var(--navy); }
+/* towns with their own page: same pill, with an underline and a stronger border so they read as links */
+.cities a { color: var(--brand-dark); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; border-color: #b9d3ec; }
+.cities a:hover { border-color: var(--brand-dark); text-decoration-thickness: 2px; }
+.bg-dark .cities a { background: rgba(108, 171, 221, .12); border-color: rgba(108, 171, 221, .55); color: #fff; text-decoration-color: rgba(255, 255, 255, .55); }
+.bg-dark .cities a:hover { background: rgba(108, 171, 221, .22); border-color: var(--brand); text-decoration-color: #fff; }
 
 /* Portfolio */
 .portfolio-card { padding: 0; overflow: hidden; display: flex !important; flex-direction: column; }
@@ -625,3 +636,12 @@ a.service-card .more { margin-top: auto; padding-top: 16px; align-self: flex-sta
 @media (max-width: 900px) { .photo-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .photo-row { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .photo-card, .photo-card:hover { transition: none; transform: none; } }
+
+/* Short, direct answer near the top of a page (a question heading and a two- or three-sentence answer) */
+.answer-sec + .section:not(.bg-soft):not(.bg-dark) { padding-top: 0; }
+.answer-box { max-width: 880px; margin: 0 auto; background: var(--bg-soft); border: 1px solid var(--line); border-left: 5px solid var(--brand); border-radius: 0 var(--radius) var(--radius) 0; padding: 28px 32px; }
+.answer-box h2 { font-size: clamp(1.25rem, 2.2vw, 1.5rem); margin: 0 0 .5em; }
+.answer-box p { margin: 0; font-size: 1.08rem; color: var(--ink-2); }
+.prose .answer-box { margin: 0 0 36px; }
+.prose .answer-box h2 { margin-top: 0; font-size: clamp(1.25rem, 2.2vw, 1.5rem); }
+@media (max-width: 640px) { .answer-box { padding: 22px 20px; } }

@@ -5,6 +5,8 @@ Usage:  python3 _build/build.py
 Writes plain HTML files into the repository root (index.html, services/..., etc.).
 Copy lives in _build/content.py and _build/data/*.json. Python 3 standard library only.
 """
+import datetime
+import hashlib
 import json
 import os
 import re
@@ -15,8 +17,25 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import content as C  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-TODAY = "2026-11-07"
+TODAY = "2026-11-07"  # launch date: the default publish date for articles
+# Date used in sitemap.xml for pages whose content changed in this build (set BUILD_DATE=YYYY-MM-DD to override)
+BUILD_DATE = os.environ.get("BUILD_DATE") or datetime.date.today().isoformat()
 SITEMAP = []  # canonical URLs of indexable pages, in build order
+PAGE_HASHES = {}  # canonical URL -> fingerprint of the page's own content, for sitemap <lastmod>
+MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
+          "November", "December"]
+
+
+def nice_date(iso):
+    """'2026-11-07' -> '7 November 2026'."""
+    y, m, d = (int(x) for x in iso.split("-"))
+    return "%d %s %d" % (d, MONTHS[m - 1], y)
+
+
+def file_version(rel):
+    """Short fingerprint of a file, added to CSS/JS links so browsers fetch the new file after a change."""
+    with open(os.path.join(ROOT, rel), "rb") as f:
+        return hashlib.md5(f.read()).hexdigest()[:10]
 
 
 def T(tpl, **kw):
@@ -130,10 +149,15 @@ PLATFORM_BY = {p["slug"]: p for p in C.AD_PLATFORMS}
 PORTFOLIO_BY = {p["slug"]: p for p in C.PORTFOLIO}
 ARTICLE_BY = {a["slug"]: a for a in C.ARTICLES}
 LOCATION_BY = {l["slug"]: l for l in C.LOCATIONS}
+INDUSTRY_BY = {i["slug"]: i for i in C.INDUSTRY_PAGES}
+_all_slugs = [x["slug"] for x in C.SERVICES + C.AD_PLATFORMS + C.PORTFOLIO + C.ARTICLES + C.LOCATIONS + C.INDUSTRY_PAGES]
+if len(_all_slugs) != len(set(_all_slugs)):
+    raise SystemExit("Two pages share a slug: %s" % sorted({s for s in _all_slugs if _all_slugs.count(s) > 1}))
 
 
 def url_of(slug):
-    """Relative URL (with {r} root placeholder) for any service, platform, project, article or city."""
+    """URL (with {r} root placeholder) for any service, platform, project, article, city or industry.
+    page() turns {r} into "/" and drops the trailing index.html, so links match the canonical URLs."""
     if slug in SERVICE_BY:
         return "{r}services/%s/index.html" % slug
     if slug in PLATFORM_BY:
@@ -144,11 +168,13 @@ def url_of(slug):
         return "{r}insights/%s/index.html" % slug
     if slug in LOCATION_BY:
         return "{r}locations/%s/index.html" % slug
+    if slug in INDUSTRY_BY:
+        return "{r}industries/%s/index.html" % slug
     raise KeyError("Unknown slug: %s" % slug)
 
 
 def item_of(slug):
-    for table in (SERVICE_BY, PLATFORM_BY, PORTFOLIO_BY, ARTICLE_BY, LOCATION_BY):
+    for table in (SERVICE_BY, PLATFORM_BY, PORTFOLIO_BY, ARTICLE_BY, LOCATION_BY, INDUSTRY_BY):
         if slug in table:
             return table[slug]
     raise KeyError(slug)
@@ -255,15 +281,15 @@ def footer():
 def org_schema():
     offers = [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": s["name"]}} for s in C.SERVICES]
     offers += [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": p["name"]}, "areaServed": [{"@type": "Country", "name": c} for c in p.get("area_served") or [C.COUNTRY]]} for p in C.AD_PLATFORMS]
-    return {
+    org = {
         "@context": "https://schema.org",
         "@type": ["LocalBusiness", "ProfessionalService"],
         "@id": C.SITE_URL + "/#organization",
         "name": C.BRAND,
         "alternateName": "Smart Click",
         "url": C.SITE_URL + "/",
-        "logo": C.SITE_URL + "/assets/img/logo.svg",
-        "image": C.SITE_URL + "/assets/img/og-image.svg",
+        "logo": {"@type": "ImageObject", "url": C.SITE_URL + "/assets/img/logo-512.png", "width": 512, "height": 512},
+        "image": C.SITE_URL + "/assets/img/og-image.png",
         "telephone": C.PHONE_INTL,
         "email": C.EMAIL,
         "description": "Digital marketing agency in Harare, Zimbabwe offering digital marketing, website development, SEO, AEO, paid ads across the major platforms, Google Analytics, social media and e-commerce to businesses across Zimbabwe.",
@@ -272,10 +298,36 @@ def org_schema():
             "@type": "OpeningHoursSpecification",
             "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
             "opens": "00:00", "closes": "23:59"}],
+        "contactPoint": [{
+            "@type": "ContactPoint", "contactType": "customer service", "telephone": C.PHONE_INTL, "email": C.EMAIL,
+            "areaServed": "ZW", "availableLanguage": "English",
+            "hoursAvailable": {"@type": "OpeningHoursSpecification",
+                               "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+                               "opens": "00:00", "closes": "23:59"}}],
         "areaServed": [{"@type": "Country", "name": C.COUNTRY}] + [{"@type": "City", "name": c} for c in C.CITIES[:10]],
         "knowsAbout": [s["name"] for s in C.SERVICES] + [p["name"] for p in C.AD_PLATFORMS],
         "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Digital marketing services", "itemListElement": offers},
     }
+    if getattr(C, "SAME_AS", None):
+        org["sameAs"] = list(C.SAME_AS)
+    return org
+
+
+def website_schema():
+    return {"@context": "https://schema.org", "@type": "WebSite", "@id": C.SITE_URL + "/#website", "url": C.SITE_URL + "/",
+            "name": C.BRAND, "alternateName": "Smart Click", "inLanguage": "en-ZW",
+            "publisher": {"@id": C.SITE_URL + "/#organization"}}
+
+
+def service_schema(name, description, url, area=None, service_type=None, audience=None):
+    """Service structured data. area: list of schema.org places; defaults to Zimbabwe."""
+    ld = {"@context": "https://schema.org", "@type": "Service", "name": name, "serviceType": service_type or name,
+          "description": strip_tags(description), "url": C.SITE_URL + "/" + url,
+          "provider": {"@id": C.SITE_URL + "/#organization"},
+          "areaServed": area or {"@type": "Country", "name": C.COUNTRY}}
+    if audience:
+        ld["audience"] = {"@type": "BusinessAudience", "name": audience}
+    return ld
 
 
 def faq_schema(faqs):
@@ -294,20 +346,62 @@ GA_SNIPPET = """<script async src="https://www.googletagmanager.com/gtag/js?id={
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','{{id}}');</script>"""
 
 
-def photo_img(key, lazy=True):
+PHOTO_WIDTHS = (480, 800)  # smaller copies made by _build/images.py (name-480.webp, name-800.webp)
+CARD_SIZES = "(max-width: 560px) calc(100vw - 32px), (max-width: 900px) calc(50vw - 28px), 384px"
+HERO_SIZES = "(max-width: 960px) calc(100vw - 40px), 500px"
+
+
+def photo_img(key, lazy=True, sizes=CARD_SIZES):
+    """<img> for a picture in PHOTOS, with smaller copies in srcset when they exist.
+    Pictures above the fold (lazy=False) also get fetchpriority="high" so they load first."""
     src, alt = C.PHOTOS[key]
-    return '<img src="{r}%s" alt="%s" width="1168" height="876"%s decoding="async">' % (
-        esc(src), esc(alt), ' loading="lazy"' if lazy else "")
+    stem = src[:-len(".webp")] if src.endswith(".webp") else None
+    srcset = ""
+    if stem:
+        sizes_found = [(w, "%s-%d.webp" % (stem, w)) for w in PHOTO_WIDTHS
+                       if os.path.exists(os.path.join(ROOT, "%s-%d.webp" % (stem, w)))]
+        if sizes_found:
+            srcset = ' srcset="%s, {r}%s 1168w" sizes="%s"' % (
+                ", ".join("{r}%s %dw" % (esc(p), w) for w, p in sizes_found), esc(src), sizes)
+    return '<img src="{r}%s"%s alt="%s" width="1168" height="876"%s decoding="async">' % (
+        esc(src), srcset, esc(alt), ' loading="lazy"' if lazy else ' fetchpriority="high"')
+
+
+def page_photo_key(url_path):
+    key = C.PAGE_PHOTOS.get(url_path, C.DEFAULT_PHOTO)
+    if key not in C.PHOTOS:
+        raise KeyError("PAGE_PHOTOS[%r] = %r is not in PHOTOS" % (url_path, key))
+    return key
 
 
 def hero_photo(url_path):
     """The picture on the right of a page's hero (see PAGE_PHOTOS in content.py)."""
     if not getattr(C, "SHOW_PAGE_PHOTOS", False):
         return ""
-    key = C.PAGE_PHOTOS.get(url_path, C.DEFAULT_PHOTO)
-    if key not in C.PHOTOS:
-        raise KeyError("PAGE_PHOTOS[%r] = %r is not in PHOTOS" % (url_path, key))
-    return '<figure class="ph-photo">%s</figure>' % photo_img(key, lazy=False)
+    return '<figure class="ph-photo">%s</figure>' % photo_img(page_photo_key(url_path), lazy=False, sizes=HERO_SIZES)
+
+
+DEFAULT_SHARE = ("assets/img/og-image.png", "Smart Click Media, digital marketing agency in Harare, Zimbabwe. Call or WhatsApp 0771 269 979.")
+
+
+def share_image(url_path, has_photo):
+    """(path, alt) of the 1200x630 image shown when a page is shared on WhatsApp, Facebook, LinkedIn or X.
+    Pages with a hero picture use a crop of it (assets/img/og/, made by _build/images.py); others use the logo card."""
+    if has_photo:
+        src, alt = C.PHOTOS[page_photo_key(url_path)]
+        og = "assets/img/og/%s.jpg" % os.path.splitext(os.path.basename(src))[0]
+        if os.path.exists(os.path.join(ROOT, og)):
+            return og, alt
+    return DEFAULT_SHARE
+
+
+def answer_block(q, a):
+    """A short, direct answer near the top of a page, under a question heading. Search engines and AI assistants
+    often quote a passage like this, and visitors get the gist before they scroll."""
+    if not (q and a):
+        return ""
+    return ('\n<section class="section-sm answer-sec"><div class="container"><div class="answer-box">'
+            '<h2>%s</h2><p>%s</p></div></div></section>' % (q, a))
 
 
 def home_photos():
@@ -321,10 +415,20 @@ def home_photos():
     return '\n<section class="section-sm home-photos"><div class="container"><div class="photo-row">%s</div></div></section>\n' % figs
 
 
-def page(path, title, description, body, active="", schemas=None, root=None, index=True, crumbs=None):
-    depth = path.count("/")
-    if root is None:
-        root = "../" * depth
+CSS_V = file_version("assets/css/styles.css")
+JS_V = file_version("assets/js/main.js")
+ROBOTS_INDEX = "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+
+
+def clean_links(html):
+    """Point links at the canonical, clean URLs: /services/seo/index.html -> /services/seo/."""
+    return re.sub(r'href="(/(?:[^"#?]*/)?)index\.html', r'href="\1', html)
+
+
+def page(path, title, description, body, active="", schemas=None, root="/", index=True, crumbs=None,
+         og_type="website", article_dates=None, share=None):
+    """Write one page. Every internal link uses root-relative, clean URLs ("/services/seo/"), which match the
+    canonical URLs, so search engines see one address per page."""
     url_path = path[:-len("index.html")] if path.endswith("index.html") else path
     canonical = C.SITE_URL + "/" + url_path
     photo = hero_photo(url_path) if "{hero_photo}" in body else ""
@@ -336,6 +440,16 @@ def page(path, title, description, body, active="", schemas=None, root=None, ind
     # Keep titles near the ~60 character display limit: only add the brand when there is room
     full_title = title if (C.BRAND in title or len(title) > 40 or " | " in title) else "%s | %s" % (title, C.BRAND)
     ga = T(GA_SNIPPET, id=C.GA_MEASUREMENT_ID) if C.GA_MEASUREMENT_ID else ""
+    verify = ""
+    if getattr(C, "GOOGLE_SITE_VERIFICATION", ""):
+        verify += '<meta name="google-site-verification" content="%s">\n' % esc(C.GOOGLE_SITE_VERIFICATION)
+    if getattr(C, "BING_SITE_VERIFICATION", ""):
+        verify += '<meta name="msvalidate.01" content="%s">\n' % esc(C.BING_SITE_VERIFICATION)
+    img, img_alt = share or share_image(url_path, bool(photo))
+    art = ""
+    if og_type == "article" and article_dates:
+        art = ('<meta property="article:published_time" content="%s">\n<meta property="article:modified_time" content="%s">\n'
+               % article_dates)
     html = T("""<!doctype html>
 <html lang="en-ZW">
 <head>
@@ -344,22 +458,32 @@ def page(path, title, description, body, active="", schemas=None, root=None, ind
 <script>document.documentElement.className+=" js"</script>
 <title>{{title}}</title>
 <meta name="description" content="{{desc}}">
-{{robots}}<link rel="canonical" href="{{canonical}}">
-<meta name="geo.region" content="ZW-HA">
+<meta name="robots" content="{{robots}}">
+<link rel="canonical" href="{{canonical}}">
+{{verify}}<meta name="geo.region" content="ZW-HA">
 <meta name="geo.placename" content="Harare">
-<meta property="og:type" content="website">
+<meta property="og:type" content="{{og_type}}">
 <meta property="og:site_name" content="{{brand}}">
 <meta property="og:title" content="{{title}}">
 <meta property="og:description" content="{{desc}}">
 <meta property="og:url" content="{{canonical}}">
-<meta property="og:image" content="{{site}}/assets/img/og-image.svg">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="{{site}}/{{img}}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{img_alt}}">
+{{art}}<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{title}}">
+<meta name="twitter:description" content="{{desc}}">
+<meta name="twitter:image" content="{{site}}/{{img}}">
+<meta name="twitter:image:alt" content="{{img_alt}}">
 <meta name="theme-color" content="#0d1a36">
+<link rel="icon" href="{r}favicon.ico" sizes="48x48">
 <link rel="icon" href="{r}assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lexend:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{r}assets/css/styles.css">
+<link rel="apple-touch-icon" href="{r}assets/img/apple-touch-icon.png">
+<link rel="manifest" href="{r}site.webmanifest">
+<link rel="preload" href="{r}assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{r}assets/fonts/lexend-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{r}assets/css/styles.css?v={{css_v}}">
 {{ga}}
 {{ld}}
 </head>
@@ -369,19 +493,24 @@ def page(path, title, description, body, active="", schemas=None, root=None, ind
 {{body}}
 </main>
 {{footer}}
-<script src="{r}assets/js/main.js" defer></script>
+<script src="{r}assets/js/main.js?v={{js_v}}" defer></script>
 </body>
 </html>
 """, title=esc(full_title), desc=esc(description), canonical=canonical, brand=C.BRAND, site=C.SITE_URL,
-             robots="" if index else '<meta name="robots" content="noindex">\n', ga=ga, ld=ld,
+             robots=ROBOTS_INDEX if index else "noindex, follow", verify=verify, og_type=og_type, img=img,
+             img_alt=esc(img_alt), art=art, css_v=CSS_V, js_v=JS_V, ga=ga, ld=ld,
              header=header(active), body=body.replace(C.PHONE_LOCAL, C.PHONE_LOCAL.replace(" ", "&nbsp;")), footer=footer())
-    html = html.replace("{r}", root)
+    html = clean_links(html.replace("{r}", root))
     out = os.path.join(ROOT, path)
     os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, "w", encoding="utf-8") as f:
         f.write(html)
     if index:
         SITEMAP.append(canonical)
+        # Fingerprint only this page's own content (not the shared header, footer or organisation data),
+        # so <lastmod> in sitemap.xml changes when the page itself changes
+        own = json.dumps(schemas[1:], ensure_ascii=False, sort_keys=True)
+        PAGE_HASHES[canonical] = hashlib.md5(("%s\n%s\n%s\n%s" % (full_title, description, body, own)).encode("utf-8")).hexdigest()
     return canonical
 
 
@@ -436,9 +565,16 @@ def faq_block(faqs):
 
 
 def cities_block():
-    return '<div class="cities">' + "".join(
-        '<span class="%s">%s</span>' % ("hq" if c == C.CITY else "", c + (" (our base)" if c == C.CITY else ""))
-        for c in C.CITIES) + "</div>"
+    """Town names as pills. Towns with their own page (locations/) link to it."""
+    pages = {l["city"]: l["slug"] for l in C.LOCATIONS}
+    out = []
+    for c in C.CITIES:
+        cls, label = ("hq" if c == C.CITY else ""), c + (" (our base)" if c == C.CITY else "")
+        if c in pages:
+            out.append('<a class="%s" href="%s">%s</a>' % (cls, url_of(pages[c]), label))
+        else:
+            out.append('<span class="%s">%s</span>' % (cls, label))
+    return '<div class="cities">' + "".join(out) + "</div>"
 
 
 def steps_html(steps):
@@ -595,8 +731,8 @@ def build_home():
   <div class="hero-circle" aria-hidden="true"></div>
   <div class="container">
     <div class="hero-copy">
-      <h1><span class="ln">Smarter <span class="hl">Clicks.</span></span> <span class="ln">More <span class="hl">Leads.</span></span> <span class="ln">Real <span class="hl">Results.</span></span></h1>
-      <p class="hero-sub">Digital marketing agency in Harare, helping businesses across Zimbabwe get found online and win more <span class="hl">customers.</span></p>
+      <h1><span class="h1-kicker">Digital marketing agency in Harare, Zimbabwe</span> <span class="ln">Smarter <span class="hl">Clicks.</span></span> <span class="ln">More <span class="hl">Leads.</span></span> <span class="ln">Real <span class="hl">Results.</span></span></h1>
+      <p class="hero-sub">Helping businesses across Zimbabwe get found online and win more <span class="hl">customers.</span></p>
       <div class="hero-cta"><a class="btn btn-primary btn-lg" href="{r}contact/index.html">Get a free strategy session</a></div>
       <ul class="hero-trust">
         <li>{{check}}Open 24/7</li>
@@ -725,9 +861,9 @@ def build_home():
              process=steps_html(PROCESS), rest="".join(card_for(s["slug"]) for s in rest), portfolio=portfolio_sec,
              cities=cities_block(), i_cal=icon("calendar"), i_flag=icon("flag"), i_chart=icon("chart"),
              insights=insights_sec, faq=faq_block(C.FAQS_GENERAL[:5]), cta=cta_band())
-    page("index.html", "Smart Click Media | Digital Marketing Agency in Harare, Zimbabwe",
-         "Harare digital marketing agency for all of Zimbabwe, open 24/7: SEO, AEO, Google, Meta, YouTube and LinkedIn ads, analytics and websites. Call 0771 269 979.",
-         body, "home", [faq_schema(C.FAQS_GENERAL[:5])])
+    m = C.PAGE_META[""]
+    page("index.html", m["title"], m["description"], body, "home", [website_schema(), faq_schema(C.FAQS_GENERAL[:5])],
+         share=DEFAULT_SHARE)
 
 
 # ---------------------------------------------------------------------------
@@ -792,6 +928,7 @@ def build_service(s, parent=None):
     if s.get("note"):
         note = '<p class="hero-note">%s %s</p>' % (icon("clock"), s["note"])
     body = page_hero("%s · %s" % (s["name"], "Diaspora campaigns" if s.get("badge") == "Diaspora" else "Harare, Zimbabwe"), s["h1"], s["intro"], crumbs, extra=note)
+    body += answer_block(s.get("answer_q"), s.get("answer"))
     if s["slug"] == "paid-ads":
         body += platforms_section()
     body += T("""
@@ -839,16 +976,41 @@ def build_service(s, parent=None):
     <div class="grid grid-3" style="margin-top:40px">{{related}}</div>
   </div>
 </section>
+{{guides}}
 {{cta}}
 """, problems=problems, tel=C.PHONE_TEL, phone=C.PHONE_LOCAL, included=included,
               inc_title=s.get("included_title") or "Our %s service" % lower_name(s), lname=lower_name(s), name=lower_name(s)[:1].upper() + lower_name(s)[1:],
-              steps=steps_html(s["steps"]), faq=faq_block(s["faqs"]), related=related,
+              steps=steps_html(s["steps"]), faq=faq_block(s["faqs"]), related=related, guides=guides_section(s["slug"]),
               cta=cta_band("Let's talk about %s for your business" % lower_name(s)))
-    service_ld = {"@context": "https://schema.org", "@type": "Service", "name": s["name"], "serviceType": s["name"],
-                  "description": strip_tags(s["short"]), "provider": {"@id": C.SITE_URL + "/#organization"},
-                  "areaServed": [{"@type": "Country", "name": c} for c in s["area_served"]] if s.get("area_served") else {"@type": "Country", "name": C.COUNTRY}}
+    url = path[:-len("index.html")]
+    area = [{"@type": "Country", "name": c} for c in s["area_served"]] if s.get("area_served") else None
     page(path, s["title"], s.get("description") or clip(s["intro"]), body, "ads" if (parent or s["slug"] == "paid-ads") else "services",
-         [service_ld, faq_schema(s["faqs"])], crumbs=crumb_ld)
+         [service_schema(s["name"], s["short"], url, area), faq_schema(s["faqs"])], crumbs=crumb_ld)
+
+
+def guides_for(slug):
+    """Insights articles that list this page's slug in their "related" list, and industry pages that list it in
+    "link_from" (any service, platform, city, example project or article slug)."""
+    arts = [a["slug"] for a in C.ARTICLES if slug in a.get("related", []) and a["slug"] != slug]
+    inds = [i["slug"] for i in C.INDUSTRY_PAGES if slug in i.get("link_from", [])]
+    return arts, inds
+
+
+def guides_section(slug, heading=None, bg=""):
+    """Cards linking to the guides and industry pages related to a page (only when there are any)."""
+    arts, inds = guides_for(slug)
+    if not arts and not inds:
+        return ""
+    cards = "".join(card_for(x) for x in inds) + "".join(article_card(ARTICLE_BY[x]) for x in arts)
+    n = len(arts) + len(inds)
+    cols = "grid-2" if n in (2, 4) else "grid-3"
+    return T("""
+<section class="section{{bg}}">
+  <div class="container">
+    <div class="center"><span class="eyebrow">Keep reading</span><h2>{{h}}</h2></div>
+    <div class="grid {{cols}}" style="margin-top:40px">{{cards}}</div>
+  </div>
+</section>""", bg=bg, h=heading or "Guides and industry pages on this topic", cols=cols, cards=cards)
 
 
 def build_services_index():
@@ -863,6 +1025,9 @@ def build_services_index():
     body = page_hero("Our services", "Every service you need to <span class=\"hl\">grow online</span> in Zimbabwe",
                      "%d services and %d ad platforms, one joined-up team. Start with the one you need most, and we'll connect it to everything else."
                      % (len(C.SERVICES), len(C.AD_PLATFORMS)), [("Services", None)])
+    m = page_meta("services/", "Digital Marketing Services in Zimbabwe",
+                  "SEO, AEO, paid ads on the major platforms, Google Analytics, websites, social media, e-commerce and WhatsApp marketing from Smart Click Media in Harare.")
+    body += answer_block(m.get("answer_q"), m.get("answer"))
     body += T("""
 <section class="section"><div class="container">
   <div class="center"><span class="eyebrow">Core services</span><h2>Where most businesses start</h2></div>
@@ -872,16 +1037,38 @@ def build_services_index():
   <div class="center"><span class="eyebrow">Specialist services</span><h2>Go further</h2></div>
   <div class="grid grid-4" style="margin-top:40px">{{rest}}</div>
 </div></section>
-{{ads}}
+{{ads}}{{industries}}
 <section class="section bg-dark"><div class="container">
   <div class="center"><span class="eyebrow">How we work</span><h2>One process, every service</h2></div>
   <div style="margin-top:48px">{{process}}</div>
 </div></section>
 {{cta}}""", core="".join(card_for(s["slug"]) for s in core), rest="".join(card_for(s["slug"]) for s in rest), ads=ads,
-              process=steps_html(PROCESS), cta=cta_band())
-    page("services/index.html", "Digital Marketing Services in Zimbabwe",
-         "SEO, AEO, paid ads on the major platforms, Google Analytics, websites, social media, e-commerce and WhatsApp marketing from Smart Click Media in Harare.",
-         body, "services", crumbs=[("Home", ""), ("Services", "services/")])
+              industries=industry_cards_section(bg=" bg-soft"), process=steps_html(PROCESS), cta=cta_band())
+    page("services/index.html", m["title"], m["description"], body, "services", crumbs=[("Home", ""), ("Services", "services/")])
+
+
+def page_meta(key, title, description):
+    """Title, description and optional short answer for a page, from PAGE_META in content.py (key = URL path,
+    e.g. "about/"), falling back to the values given here."""
+    m = dict(getattr(C, "PAGE_META", {}).get(key, {}))
+    m.setdefault("title", title)
+    m.setdefault("description", description)
+    return m
+
+
+def industry_cards_section(bg="", heading="Marketing for your industry",
+                           lead="Every sector buys differently. These pages explain how we'd market a business like yours."):
+    """Cards linking to the industry pages (empty when there are none)."""
+    if not C.INDUSTRY_PAGES:
+        return ""
+    cards = "".join(card_for(i["slug"]) for i in C.INDUSTRY_PAGES)
+    cols = "grid-2" if len(C.INDUSTRY_PAGES) in (2, 4) else "grid-3"
+    return T("""
+<section class="section{{bg}}"><div class="container">
+  <div class="center"><span class="eyebrow">Industries</span><h2>{{h}}</h2><p class="lead">{{lead}}</p></div>
+  <div class="grid {{cols}}" style="margin-top:40px">{{cards}}</div>
+  <p class="center" style="margin-top:28px"><a href="{r}industries/index.html">See every industry we work with →</a></p>
+</div></section>""", bg=bg, h=heading, lead=lead, cols=cols, cards=cards)
 
 
 # ---------------------------------------------------------------------------
@@ -903,11 +1090,13 @@ def build_portfolio_index():
   <h2 class="sr-only">Example projects</h2>
   <div class="grid grid-3" style="margin-top:32px">{{cards}}</div>
 </div></section>
+{{industries}}
 {{cta}}""", note=EXAMPLE_NOTE, cards="".join(portfolio_card(p) for p in C.PORTFOLIO),
+              industries=industry_cards_section(bg=" bg-soft"),
               cta=cta_band("Want a similar plan for your business?", "Tell us about your goals, and we'll show you how we'd plan your project."))
-    page("portfolio/index.html", "Portfolio | Example Digital Marketing Projects",
-         "Example website, SEO, AEO and paid ads projects showing how Smart Click Media approaches work for Zimbabwean businesses.",
-         body, "portfolio", crumbs=[("Home", ""), ("Portfolio", "portfolio/")])
+    m = page_meta("portfolio/", "Portfolio | Example Digital Marketing Projects",
+                  "Example website, SEO, AEO and paid ads projects showing how Smart Click Media approaches work for Zimbabwean businesses.")
+    page("portfolio/index.html", m["title"], m["description"], body, "portfolio", crumbs=[("Home", ""), ("Portfolio", "portfolio/")])
 
 
 def build_portfolio_item(p):
@@ -940,11 +1129,13 @@ def build_portfolio_item(p):
   <div class="center"><span class="eyebrow">Services involved</span><h2>The services behind this project</h2></div>
   <div class="grid grid-3" style="margin-top:40px">{{services}}</div>
 </div></section>
-{{cta}}""", note=EXAMPLE_NOTE_ONE, brief=p["brief"], challenge=p["challenge"], mock=mockup(p, "mock-lg"), approach=approach,
+{{guides}}
+{{cta}}""", note=EXAMPLE_NOTE_ONE, guides=guides_section(p["slug"], "Read more about marketing in this sector"), brief=p["brief"], challenge=p["challenge"], mock=mockup(p, "mock-lg"), approach=approach,
               deliverables="".join("<li>%s</li>" % d for d in p["deliverables"]),
               measure="".join("<li>%s</li>" % m for m in p["measure"]), services=services,
               cta=cta_band("Have a project like this?", "Tell us what you're working on, and we'll put together a plan and a quote."))
-    page("portfolio/%s/index.html" % p["slug"], "Example project: %s" % p["sector"], p.get("description") or clip(p["summary"]), body, "portfolio",
+    page("portfolio/%s/index.html" % p["slug"], p.get("seo_title") or "Example project: %s" % p["sector"],
+         p.get("description") or clip(p["summary"]), body, "portfolio",
          crumbs=[("Home", ""), ("Portfolio", "portfolio/"), (p["title"], "portfolio/%s/" % p["slug"])])
 
 
@@ -961,9 +1152,9 @@ def build_insights_index():
   <div class="grid grid-3">{{cards}}</div>
 </div></section>
 {{cta}}""", cards="".join(article_card(a) for a in C.ARTICLES), cta=cta_band())
-    page("insights/index.html", "Insights | Digital Marketing Guides for Zimbabwe",
-         "Articles and guides from Smart Click Media on SEO, AEO, paid ads, Google Analytics, WhatsApp marketing and websites for Zimbabwean businesses.",
-         body, "insights", crumbs=[("Home", ""), ("Insights", "insights/")])
+    m = page_meta("insights/", "Insights | Digital Marketing Guides for Zimbabwe",
+                  "Articles and guides from Smart Click Media on SEO, AEO, paid ads, Google Analytics, WhatsApp marketing and websites for Zimbabwean businesses.")
+    page("insights/index.html", m["title"], m["description"], body, "insights", crumbs=[("Home", ""), ("Insights", "insights/")])
 
 
 def build_article(a):
@@ -972,14 +1163,29 @@ def build_article(a):
     faq_html = ""
     if faqs:
         faq_html = '<section class="section bg-soft"><div class="container"><div class="center"><h2>Frequently asked questions</h2></div><div style="margin-top:32px">%s</div></div></section>' % faq_block(faqs)
-    meta = '<p class="article-meta">%s · %s min read · By the Smart Click Media team</p>' % (
-        "7 November 2026" if a.get("date", TODAY) == TODAY else a["date"], a["read_mins"])
+    published = a.get("date", TODAY)
+    modified = a.get("updated") or published
+    when = nice_date(published)
+    if modified != published:
+        when += " · Updated %s" % nice_date(modified)
+    meta = '<p class="article-meta">%s · %s min read · By the Smart Click Media team</p>' % (when, a["read_mins"])
     body = page_hero(a["category"], a["title"], a["description"],
                      [("Insights", "{r}insights/index.html"), (a["title"], None)], buttons=False, extra=meta)
+    answer = ""
+    if a.get("answer_q") and a.get("answer"):
+        answer = '<div class="answer-box"><h2>%s</h2><p>%s</p></div>\n    ' % (a["answer_q"], a["answer"])
+    more = [x for x in a.get("more", []) if x != a["slug"]]
+    more_html = ""
+    if more:
+        more_html = T("""
+<section class="section bg-soft"><div class="container">
+  <div class="center"><span class="eyebrow">Keep reading</span><h2>Related guides</h2></div>
+  <div class="grid {{cols}}" style="margin-top:40px">{{cards}}</div>
+</div></section>""", cols="grid-2" if len(more) in (2, 4) else "grid-3", cards="".join(card_for(x) for x in more))
     body += T("""
 <section class="section"><div class="container">
   <article class="prose article-body">
-    <p class="article-intro">{{intro}}</p>
+    {{answer}}<p class="article-intro">{{intro}}</p>
     {{body}}
   </article>
 </div></section>
@@ -988,14 +1194,20 @@ def build_article(a):
   <div class="center"><span class="eyebrow">Need a hand?</span><h2>Services that can help</h2></div>
   <div class="grid grid-3" style="margin-top:40px">{{related}}</div>
 </div></section>
-{{cta}}""", intro=a["intro"], body=a["body"], faq=faq_html, related=related, cta=cta_band())
+{{more}}
+{{cta}}""", answer=answer, intro=a["intro"], body=a["body"], faq=faq_html, related=related, more=more_html, cta=cta_band())
+    url = "insights/%s/" % a["slug"]
+    share = share_image(url, True)
     ld = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": a["title"], "description": a["description"],
-          "datePublished": a.get("date", TODAY), "dateModified": a.get("date", TODAY),
-          "author": {"@type": "Organization", "name": C.BRAND}, "publisher": {"@id": C.SITE_URL + "/#organization"},
-          "mainEntityOfPage": C.SITE_URL + "/insights/%s/" % a["slug"], "image": C.SITE_URL + "/assets/img/og-image.svg"}
+          "datePublished": published, "dateModified": modified, "inLanguage": "en-ZW",
+          "author": {"@type": "Organization", "name": C.BRAND, "url": C.SITE_URL + "/"},
+          "publisher": {"@id": C.SITE_URL + "/#organization"},
+          "mainEntityOfPage": C.SITE_URL + "/" + url, "image": C.SITE_URL + "/" + share[0],
+          "articleSection": a["category"]}
     schemas = [ld] + ([faq_schema(faqs)] if faqs else [])
-    page("insights/%s/index.html" % a["slug"], a.get("seo_title") or a["title"], clip(a["description"]), body, "insights", schemas,
-         crumbs=[("Home", ""), ("Insights", "insights/"), (a["title"], "insights/%s/" % a["slug"])])
+    page("insights/%s/index.html" % a["slug"], a.get("seo_title") or a["title"], a.get("meta_description") or clip(a["description"]),
+         body, "insights", schemas, crumbs=[("Home", ""), ("Insights", "insights/"), (a["title"], url)],
+         og_type="article", article_dates=(published, modified), share=share)
 
 
 # ---------------------------------------------------------------------------
@@ -1006,6 +1218,9 @@ def build_locations_index():
     body = page_hero("Areas we serve", "Digital marketing for businesses <span class=\"hl\">across Zimbabwe</span>",
                      "We're based in Harare and can work with businesses in every province, online, on WhatsApp and by phone, any time of day.",
                      [("Areas we serve", None)])
+    m = page_meta("locations/", "Areas We Serve | Digital Marketing Across Zimbabwe",
+                  "Smart Click Media serves businesses in Bulawayo, Mutare, Gweru, Victoria Falls, Masvingo and every province of Zimbabwe from our Harare base.")
+    body += answer_block(m.get("answer_q"), m.get("answer"))
     body += T("""
 <section class="section"><div class="container">
   <h2 class="sr-only">Cities we serve</h2>
@@ -1021,9 +1236,7 @@ def build_locations_index():
 </div></section>
 {{cta}}""", cards=cards, pin=icon("pin"), provinces=", ".join(C.PROVINCES[:-1]) + " and " + C.PROVINCES[-1],
               cities=cities_block(), cta=cta_band())
-    page("locations/index.html", "Areas We Serve | Digital Marketing Across Zimbabwe",
-         "Smart Click Media serves businesses in Bulawayo, Mutare, Gweru, Victoria Falls, Masvingo and every province of Zimbabwe from our Harare base.",
-         body, "", crumbs=[("Home", ""), ("Areas we serve", "locations/")])
+    page("locations/index.html", m["title"], m["description"], body, "", crumbs=[("Home", ""), ("Areas we serve", "locations/")])
 
 
 def build_location(l):
@@ -1034,6 +1247,7 @@ def build_location(l):
                     % (url_of(f["slug"]), icon(item_of(f["slug"])["icon"]), item_of(f["slug"])["name"], f["why"]) for f in l["focus"])
     body = page_hero("Digital marketing · %s, %s" % (l["city"], l["province"]), l["h1"], l["intro"],
                      [("Areas we serve", "{r}locations/index.html"), (l["city"], None)])
+    body += answer_block(l.get("answer_q"), l.get("answer"))
     body += T("""
 <section class="section"><div class="container split" style="align-items:start">
   <div class="reveal"><span class="eyebrow">Local market</span><h2>Marketing in {{city}}</h2>{{context}}</div>
@@ -1058,10 +1272,92 @@ def build_location(l):
   <div class="center"><span class="eyebrow">FAQ</span><h2>{{city}} questions, answered</h2></div>
   <div style="margin-top:32px">{{faq}}</div>
 </div></section>
+{{guides}}
 {{cta}}""", city=l["city"], context=context, phone=C.PHONE_LOCAL, industries=industries, focus=focus,
-              faq=faq_block(l["faqs"]), cta=cta_band("Growing a business in %s? Let's talk." % l["city"], "Book a free strategy session by phone, WhatsApp or video call. We'll look at how customers in %s find you today and give you an honest plan, whether or not you hire us." % l["city"]))
-    page("locations/%s/index.html" % l["slug"], l["title"], clip(l["intro"]), body, "", [faq_schema(l["faqs"])],
-         crumbs=[("Home", ""), ("Areas we serve", "locations/"), (l["city"], "locations/%s/" % l["slug"])])
+              faq=faq_block(l["faqs"]), guides=guides_section(l["slug"], "Industry guides for %s businesses" % l["city"]), cta=cta_band("Growing a business in %s? Let's talk." % l["city"], "Book a free strategy session by phone, WhatsApp or video call. We'll look at how customers in %s find you today and give you an honest plan, whether or not you hire us." % l["city"]))
+    url = "locations/%s/" % l["slug"]
+    city = {"@type": "City", "name": l["city"], "containedInPlace": {"@type": "Country", "name": C.COUNTRY}}
+    ld = service_schema("Digital marketing in %s" % l["city"], l.get("description") or l["intro"], url, [city], "Digital marketing")
+    page("locations/%s/index.html" % l["slug"], l["title"], l.get("description") or clip(l["intro"]), body, "",
+         [ld, faq_schema(l["faqs"])], crumbs=[("Home", ""), ("Areas we serve", "locations/"), (l["city"], url)])
+
+
+# ---------------------------------------------------------------------------
+# Industry pages (industries/<slug>/), from _build/data/industries.json
+# ---------------------------------------------------------------------------
+def build_industry_page(ind):
+    url = "industries/%s/" % ind["slug"]
+    context = "".join("<p>%s</p>" % p for p in ind["context"])
+    challenges = "".join("<li>%s</li>" % c for c in ind["challenges"])
+    goals = "".join("<li>%s</li>" % g for g in ind["goals"])
+    services = "".join('<a class="card service-card reveal" href="%s"><div class="icon">%s</div><h3>%s</h3><p>%s</p><span class="more">Learn more →</span></a>'
+                       % (url_of(f["slug"]), icon(item_of(f["slug"])["icon"]), item_of(f["slug"])["name"], f["why"]) for f in ind["services"])
+    channels = "".join('<div class="card reveal"><div class="icon">%s</div><h3>%s</h3><p>%s</p></div>' % (icon(c.get("icon", "check")), c["name"], c["text"])
+                       for c in ind.get("channels", []))
+    channels_sec = ""
+    if channels:
+        channels_sec = T("""
+<section class="section bg-soft"><div class="container">
+  <div class="center"><span class="eyebrow">What works</span><h2>{{h}}</h2></div>
+  <div class="grid grid-3" style="margin-top:40px">{{cards}}</div>
+</div></section>""", h=ind.get("channels_title", "Where your next customers are looking"), cards=channels)
+    more = ind.get("more", [])
+    more_sec = ""
+    if more:
+        more_sec = T("""
+<section class="section bg-soft"><div class="container">
+  <div class="center"><span class="eyebrow">Keep reading</span><h2>Guides and examples</h2></div>
+  <div class="grid {{cols}}" style="margin-top:40px">{{cards}}</div>
+</div></section>""", cols="grid-2" if len(more) in (2, 4) else "grid-3", cards="".join(card_for(x) for x in more))
+    body = page_hero(ind.get("eyebrow", "Industries · %s" % strip_tags(ind["name"])), ind["h1"], ind["intro"],
+                     [("Industries", "{r}industries/index.html"), (strip_tags(ind["name"]), None)])
+    body += answer_block(ind.get("answer_q"), ind.get("answer"))
+    body += T("""
+<section class="section"><div class="container split" style="align-items:start">
+  <div class="reveal"><span class="eyebrow">The market</span><h2>{{context_title}}</h2>{{context}}</div>
+  <div class="panel panel-sticky reveal"><h3>{{goals_title}}</h3>
+    <ul class="checklist">{{goals}}</ul>
+    <a class="btn btn-dark" href="{r}contact/index.html">Talk to us</a></div>
+</div></section>
+<section class="section bg-soft"><div class="container split">
+  <div class="reveal"><span class="eyebrow">Sound familiar?</span><h2>{{challenges_title}}</h2><ul class="xlist">{{challenges}}</ul></div>
+  <div class="panel-dark reveal">
+    <h3>What you get with Smart Click</h3>
+    <ul class="checklist">
+      <li>A specialist who knows your account and your goals</li>
+      <li>A clear plan with targets tied to enquiries and sales</li>
+      <li>Full access to your accounts, data and reports</li>
+      <li>Plain-English monthly reporting and a review call</li>
+      <li>Open 24/7 by phone and WhatsApp</li>
+    </ul>
+    <a class="btn btn-primary" href="tel:{{tel}}">Call {{phone}}</a>
+  </div>
+</div></section>
+<section class="section"><div class="container">
+  <div class="center"><span class="eyebrow">How we help</span><h2>{{services_title}}</h2></div>
+  <div class="grid grid-3" style="margin-top:40px">{{services}}</div>
+</div></section>
+{{channels}}
+<section class="section bg-dark"><div class="container">
+  <div class="center"><span class="eyebrow">Our approach</span><h2>{{plan_title}}</h2></div>
+  <div style="margin-top:48px">{{plan}}</div>
+</div></section>
+<section class="section"><div class="container">
+  <div class="center"><span class="eyebrow">FAQ</span><h2>{{faq_title}}</h2></div>
+  <div style="margin-top:32px">{{faq}}</div>
+</div></section>
+{{more}}
+{{cta}}""", context_title=ind["context_title"], context=context, goals_title=ind["goals_title"], goals=goals,
+              challenges_title=ind.get("challenges_title", "The problems we fix"), challenges=challenges,
+              tel=C.PHONE_TEL, phone=C.PHONE_LOCAL,
+              services_title=ind["services_title"], services=services, channels=channels_sec,
+              plan_title=ind.get("plan_title", "How we'd plan your marketing"), plan=steps_html(ind["plan"]),
+              faq_title=ind.get("faq_title", "Questions, answered"), faq=faq_block(ind["faqs"]), more=more_sec,
+              cta=cta_band(ind.get("cta_title", "Let's talk about your marketing"), ind.get("cta_text") or
+                           "Book a free strategy session by phone, WhatsApp or video call. We'll look at how your customers find you today and give you an honest plan, whether or not you hire us."))
+    ld = service_schema(strip_tags(ind["service_name"]), ind["description"], url, None, "Digital marketing", ind.get("audience"))
+    page("industries/%s/index.html" % ind["slug"], ind["title"], ind["description"], body, "", [ld, faq_schema(ind["faqs"])],
+         crumbs=[("Home", ""), ("Industries", "industries/"), (strip_tags(ind["name"]), url)])
 
 
 # ---------------------------------------------------------------------------
@@ -1071,6 +1367,9 @@ def build_about():
     body = page_hero("About Smart Click Media", "A Harare agency built for <span class=\"hl\">results you can measure</span>",
                      "Smart Click Media exists because too many Zimbabwean businesses were paying for marketing they couldn't measure. We set out to build the kind of agency we'd want to hire ourselves.",
                      [("About", None)])
+    m = page_meta("about/", "About Smart Click Media | Digital Marketing Agency, Harare",
+                  "Smart Click Media is a Harare digital marketing agency, open 24/7, helping businesses across Zimbabwe grow with SEO, AEO, paid ads, analytics and websites.")
+    body += answer_block(m.get("answer_q"), m.get("answer"))
     body += T("""
 <section class="section"><div class="container split">
   <div class="reveal">
@@ -1110,17 +1409,26 @@ def build_about():
                                 for i, t, d in PRINCIPLES),
               process=steps_html(PROCESS), provinces=", ".join(C.PROVINCES[:-1]) + " and " + C.PROVINCES[-1],
               cities=cities_block(), cta=cta_band())
-    page("about/index.html", "About Smart Click Media | Digital Marketing Agency, Harare",
-         "Smart Click Media is a Harare digital marketing agency, open 24/7, helping businesses across Zimbabwe grow with SEO, AEO, paid ads, analytics and websites.",
-         body, "about", crumbs=[("Home", ""), ("About", "about/")])
+    about_ld = {"@context": "https://schema.org", "@type": "AboutPage", "url": C.SITE_URL + "/about/", "name": m["title"],
+                "about": {"@id": C.SITE_URL + "/#organization"}, "inLanguage": "en-ZW"}
+    page("about/index.html", m["title"], m["description"], body, "about", [about_ld], crumbs=[("Home", ""), ("About", "about/")])
 
 
 def build_industries():
-    cards = "".join('<div class="card reveal"><div class="icon">%s</div><h3>%s</h3><p>%s</p></div>' % (icon(i), n, d)
-                    for n, i, d in C.INDUSTRIES)
+    pages = {i.get("card_name", i["name"]): i for i in C.INDUSTRY_PAGES}
+
+    def card(n, i, d):
+        if n in pages:  # sectors with their own page link to it
+            return ('<a class="card service-card reveal" href="%s"><div class="icon">%s</div><h3>%s</h3><p>%s</p>'
+                    '<span class="more">%s →</span></a>' % (url_of(pages[n]["slug"]), icon(i), n, d, pages[n].get("card_more", "Read more")))
+        return '<div class="card reveal"><div class="icon">%s</div><h3>%s</h3><p>%s</p></div>' % (icon(i), n, d)
+    cards = "".join(card(n, i, d) for n, i, d in C.INDUSTRIES)
     body = page_hero("Industries", "Marketing that understands <span class=\"hl\">your industry</span>",
                      "Every sector in Zimbabwe has its own buyers, seasons and challenges. We bring the right mix of services to each one.",
                      [("Industries", None)])
+    m = page_meta("industries/", "Industries We Serve in Zimbabwe",
+                  "Digital marketing for retail, tourism, real estate, education, healthcare, agriculture, mining, solar, NGOs and more across Zimbabwe.")
+    body += answer_block(m.get("answer_q"), m.get("answer"))
     body += T("""
 <section class="section"><div class="container">
   <h2 class="sr-only">Industries we work with</h2>
@@ -1145,10 +1453,10 @@ def build_industries():
     </ul>
   </div>
 </div></section>
-{{cta}}""", cards=cards, cta=cta_band("Don't see your industry?", "Tell us what you do, and we'll explain how we'd approach it."))
-    page("industries/index.html", "Industries We Serve in Zimbabwe",
-         "Digital marketing for retail, tourism, real estate, education, healthcare, agriculture, mining, solar, NGOs and more across Zimbabwe.",
-         body, "", crumbs=[("Home", ""), ("Industries", "industries/")])
+{{guides}}
+{{cta}}""", cards=cards, guides=guides_section("industries", "Guides for marketing in Zimbabwe"),
+              cta=cta_band("Don't see your industry?", "Tell us what you do, and we'll explain how we'd approach it."))
+    page("industries/index.html", m["title"], m["description"], body, "", crumbs=[("Home", ""), ("Industries", "industries/")])
 
 
 def build_faq():
@@ -1169,9 +1477,9 @@ def build_faq():
 </div></section>
 {{cta}}""", general=faq_block(C.FAQS_GENERAL), extra=faq_block(extra),
               cta=cta_band("Still have a question?", "Call or WhatsApp us on %s, any time, or email %s." % (C.PHONE_LOCAL, C.EMAIL)))
-    page("faq/index.html", "FAQ | Digital Marketing in Zimbabwe",
-         "Answers to common questions about Smart Click Media, SEO, AEO, paid ads, Google Analytics, websites and digital marketing in Zimbabwe.",
-         body, "", [faq_schema(C.FAQS_GENERAL + extra)], crumbs=[("Home", ""), ("FAQ", "faq/")])
+    m = page_meta("faq/", "FAQ | Digital Marketing in Zimbabwe",
+                  "Answers to common questions about Smart Click Media, SEO, AEO, paid ads, Google Analytics, websites and digital marketing in Zimbabwe.")
+    page("faq/index.html", m["title"], m["description"], body, "", [faq_schema(C.FAQS_GENERAL + extra)], crumbs=[("Home", ""), ("FAQ", "faq/")])
 
 
 def build_contact():
@@ -1179,6 +1487,9 @@ def build_contact():
     body = page_hero("Contact", "Let's grow your business. <span class=\"hl\">Talk to us today.</span>",
                      "Book a free strategy session, ask a question or request a quote. We're open 24/7, so call, WhatsApp or email whenever it suits you.",
                      [("Contact", None)], buttons=False)
+    m = page_meta("contact/", "Contact Smart Click Media | Call 0771 269 979, Open 24/7",
+                  "Contact Smart Click Media in Harare, Zimbabwe. Open 24/7: call or WhatsApp 0771 269 979 or email info@smartclick.co.zw for a free strategy session.")
+    body += answer_block(m.get("answer_q"), m.get("answer"))
     body += T("""
 <section class="section"><div class="container split" style="align-items:start">
   <div>
@@ -1233,9 +1544,10 @@ def build_contact():
 </div></section>""", i_phone=icon("phone"), i_msg=icon("message"), i_mail=icon("mail"), i_clock=icon("clock"), i_pin=icon("pin"),
               tel=C.PHONE_TEL, phone=C.PHONE_LOCAL, intl=C.PHONE_INTL, wa=wa_link(), email=C.EMAIL, hours_long=C.HOURS_LONG,
               cities="".join("<option>%s</option>" % c for c in C.CITIES), options=options, cities_block=cities_block())
-    page("contact/index.html", "Contact Smart Click Media | Call 0771 269 979, Open 24/7",
-         "Contact Smart Click Media in Harare, Zimbabwe. Open 24/7: call or WhatsApp 0771 269 979 or email info@smartclick.co.zw for a free strategy session.",
-         body, "contact", crumbs=[("Home", ""), ("Contact", "contact/")])
+    contact_ld = {"@context": "https://schema.org", "@type": "ContactPage", "url": C.SITE_URL + "/contact/", "name": m["title"],
+                  "about": {"@id": C.SITE_URL + "/#organization"}, "inLanguage": "en-ZW"}
+    page("contact/index.html", m["title"], m["description"], body, "contact", [contact_ld], crumbs=[("Home", ""), ("Contact", "contact/")],
+         share=DEFAULT_SHARE)
 
 
 def build_privacy():
@@ -1268,8 +1580,9 @@ def build_privacy():
   <h2>Changes to this policy</h2>
   <p>If we change how we handle personal information, we'll update this page and the date at the top.</p>
 </div></section>""", tel=C.PHONE_TEL, phone=C.PHONE_LOCAL, email=C.EMAIL)
-    page("privacy-policy/index.html", "Privacy Policy", "How Smart Click Media handles personal information from website visitors, enquiries and clients, and the choices you have about it.", body, "",
-         crumbs=[("Home", ""), ("Privacy policy", "privacy-policy/")])
+    m = page_meta("privacy-policy/", "Privacy Policy",
+                  "How Smart Click Media handles personal information from website visitors, enquiries and clients, and the choices you have about it.")
+    page("privacy-policy/index.html", m["title"], m["description"], body, "", crumbs=[("Home", ""), ("Privacy policy", "privacy-policy/")])
 
 
 def build_terms():
@@ -1296,8 +1609,9 @@ def build_terms():
   <h2>Contact</h2>
   <p>Questions about these terms? Call <a href="tel:{{tel}}">{{phone}}</a> or email <a href="mailto:{{email}}">{{email}}</a>.</p>
 </div></section>""", tel=C.PHONE_TEL, phone=C.PHONE_LOCAL, email=C.EMAIL)
-    page("terms/index.html", "Terms of Service", "The terms for using the Smart Click Media website: website information, example projects, third-party platforms, results and liability.", body, "",
-         crumbs=[("Home", ""), ("Terms of service", "terms/")])
+    m = page_meta("terms/", "Terms of Service",
+                  "The terms for using the Smart Click Media website: website information, example projects, third-party platforms, results and liability.")
+    page("terms/index.html", m["title"], m["description"], body, "", crumbs=[("Home", ""), ("Terms of service", "terms/")])
 
 
 def build_404():
@@ -1305,25 +1619,73 @@ def build_404():
   <span class="eyebrow">Error 404</span><h1>This page took a wrong turn</h1>
   <p class="lead" style="margin:0 auto">The page you're looking for doesn't exist or has moved.</p>
   <div class="btn-row"><a class="btn btn-primary" href="{r}index.html">Back to home</a><a class="btn btn-outline" href="{r}services/index.html">View services</a></div>
+  <p class="lead" style="margin:28px auto 0">Popular pages: <a href="{r}services/seo/index.html">SEO</a> · <a href="{r}services/website-development/index.html">website design</a> · <a href="{r}services/paid-ads/index.html">paid ads</a> · <a href="{r}insights/index.html">guides</a> · <a href="{r}contact/index.html">contact us</a></p>
 </div></section>"""
-    page("404.html", "Page not found", "Page not found.", body, "", root="/", index=False)
+    page("404.html", "Page not found | Smart Click Media", "Sorry, this page doesn't exist or has moved. Find our digital marketing services, guides and contact details instead.",
+         body, "", index=False, share=DEFAULT_SHARE)
 
 
 def build_extras():
+    # sitemap.xml: <lastmod> is the date a page's own content last changed. _build/lastmod.json remembers a
+    # fingerprint of each page, so the date only moves when the page really changes.
+    lm_path = os.path.join(ROOT, "_build", "lastmod.json")
+    known = {}
+    if os.path.exists(lm_path):
+        with open(lm_path, encoding="utf-8") as f:
+            known = json.load(f)
+    lastmod = {}
+    for u in SITEMAP:
+        old = known.get(u)
+        if old and old.get("hash") == PAGE_HASHES.get(u):
+            lastmod[u] = old
+        else:
+            lastmod[u] = {"hash": PAGE_HASHES.get(u), "date": BUILD_DATE}
+    with open(lm_path, "w", encoding="utf-8") as f:
+        json.dump(lastmod, f, indent=1, sort_keys=True)
+        f.write("\n")
     with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
         for u in SITEMAP:
-            f.write("  <url><loc>%s</loc><lastmod>%s</lastmod></url>\n" % (u, TODAY))
+            f.write("  <url><loc>%s</loc><lastmod>%s</lastmod></url>\n" % (u, lastmod[u]["date"]))
         f.write("</urlset>\n")
+    # robots.txt: everything may be crawled, including by AI search and assistant crawlers
+    ai_bots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot",
+               "Perplexity-User", "Google-Extended", "Applebot-Extended", "Bingbot", "meta-externalagent", "CCBot"]
     with open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8") as f:
-        f.write("User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n" % C.SITE_URL)
+        f.write("# Smart Click Media: search engines and AI assistants are welcome to crawl the whole site.\n"
+                "User-agent: *\nAllow: /\n\n# AI search and assistant crawlers (listed so it's clear they're allowed)\n"
+                + "".join("User-agent: %s\n" % b for b in ai_bots) + "Allow: /\n\nSitemap: %s/sitemap.xml\n" % C.SITE_URL)
+    # site.webmanifest: name, colours and icons for phones and browsers
+    manifest = {"name": C.BRAND, "short_name": "Smart Click", "description": "Digital marketing agency in Harare, Zimbabwe. Open 24/7.",
+                "start_url": "/", "scope": "/", "display": "browser", "background_color": "#0d1a36", "theme_color": "#0d1a36",
+                "icons": [{"src": "/assets/img/icon-192.png", "sizes": "192x192", "type": "image/png"},
+                          {"src": "/assets/img/icon-512.png", "sizes": "512x512", "type": "image/png"},
+                          {"src": "/assets/img/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}
+    with open(os.path.join(ROOT, "site.webmanifest"), "w", encoding="utf-8") as f:
+        json.dump(manifest, f, indent=2)
+        f.write("\n")
+    # llms.txt: a plain-text guide to the site for AI assistants (https://llmstxt.org)
     L = ["# %s" % C.BRAND, "",
          "> Digital marketing agency based in Harare, Zimbabwe, serving businesses across all 10 provinces and the Zimbabwean diaspora. Open 24/7. Phone / WhatsApp: %s (%s). Email: %s." % (C.PHONE_LOCAL, C.PHONE_INTL, C.EMAIL),
+         "", "## Key facts", "",
+         "- Name: %s (also written Smart Click)" % C.BRAND,
+         "- What it is: a digital marketing agency offering SEO, AEO (AI search optimisation), paid ads, websites, Google Analytics, social media and related services",
+         "- Based in: Harare, Zimbabwe. Works with businesses in every province, mostly online, on WhatsApp, by phone and on video calls",
+         "- Hours: open 24 hours a day, 7 days a week",
+         "- Phone and WhatsApp: %s (international %s)" % (C.PHONE_LOCAL, C.PHONE_INTL),
+         "- Email: %s" % C.EMAIL,
+         "- Website: %s/" % C.SITE_URL,
+         "- Languages: campaigns and content can be produced in English, Shona or Ndebele",
+         "- Portfolio: the projects shown on the website are labelled examples, not past client work",
          "", "## Services", ""]
     L += ["- [%s](%s/services/%s/): %s" % (s["name"], C.SITE_URL, s["slug"], strip_tags(s["short"])) for s in C.SERVICES]
     if C.AD_PLATFORMS:
         L += ["", "## Paid ads platforms", ""]
         L += ["- [%s](%s/services/paid-ads/%s/): %s" % (p["name"], C.SITE_URL, p["slug"], strip_tags(p["short"])) for p in C.AD_PLATFORMS]
+    if C.INDUSTRY_PAGES:
+        L += ["", "## Industries", ""]
+        L += ["- [%s](%s/industries/%s/): %s" % (strip_tags(i["name"]), C.SITE_URL, i["slug"], strip_tags(i["short"])) for i in C.INDUSTRY_PAGES]
+        L += ["- [All industries](%s/industries/): every sector we work with" % C.SITE_URL]
     if C.ARTICLES:
         L += ["", "## Insights", ""]
         L += ["- [%s](%s/insights/%s/): %s" % (a["title"], C.SITE_URL, a["slug"], a["description"]) for a in C.ARTICLES]
@@ -1377,6 +1739,8 @@ def main():
             build_location(l)
     build_about()
     build_industries()
+    for ind in C.INDUSTRY_PAGES:
+        build_industry_page(ind)
     build_faq()
     build_contact()
     build_privacy()

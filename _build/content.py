@@ -15,6 +15,15 @@ HOURS_LONG = "Open 24 hours a day, 7 days a week"
 SITE_URL = "https://smartclick.co.zw"
 # Google Analytics 4 measurement ID (looks like "G-XXXXXXXXXX"). Leave empty to switch tracking off.
 GA_MEASUREMENT_ID = ""
+# Search Console ownership checks. In Google Search Console choose "URL prefix" > "HTML tag" and paste only
+# the content="..." value here; in Bing Webmaster Tools choose "HTML Meta Tag" and do the same. Rebuild after.
+# (Verifying the whole domain with a DNS record instead also works, and then these can stay empty.)
+GOOGLE_SITE_VERIFICATION = ""
+BING_SITE_VERIFICATION = ""
+# Your official profiles elsewhere (Google Business Profile share link, Facebook, Instagram, LinkedIn, TikTok...).
+# Add only real profile URLs that you control, e.g. "https://www.facebook.com/yourpage". They go into the
+# structured data so Google and AI assistants can connect them to this website.
+SAME_AS = []
 
 # Google reviews row under the home page headline. Leave it empty until you have real Google reviews,
 # and only ever enter your real rating and review count, e.g.
@@ -711,3 +720,67 @@ AD_PLATFORMS = _load("ad_platforms.json")   # pages under services/paid-ads/
 PORTFOLIO = _load("portfolio.json")         # example projects under portfolio/
 ARTICLES = _load("articles.json")           # insights/ blog articles
 LOCATIONS = _load("locations.json")         # locations/ city pages
+INDUSTRY_PAGES = _load("industries.json")   # industries/<slug>/ sector pages
+
+# ---------------------------------------------------------------------------
+# Search titles, descriptions and short answers for the hub pages. The key is the page's address without the
+# domain ("" is the home page). Titles of 40 characters or fewer get " | Smart Click Media" added automatically.
+# Aim for titles of 50 to 60 characters and descriptions of 140 to 160. "answer_q" and "answer" show a short,
+# direct answer near the top of the page, under a question heading.
+# ---------------------------------------------------------------------------
+PAGE_META = {
+    "": {
+        "title": "Digital Marketing Agency in Harare, Zimbabwe | Smart Click",
+        "description": "Smart Click Media is a Harare digital marketing agency for all of Zimbabwe, open 24/7: SEO, AI search, paid ads, analytics and websites. Call 0771 269 979.",
+    },
+    "services/": {
+        "title": "Digital Marketing Services in Zimbabwe",
+        "description": "Digital marketing services in Zimbabwe from Smart Click Media, Harare: SEO, AEO, paid ads, Google Analytics, websites, social media and WhatsApp marketing.",
+        "answer_q": "Which digital marketing services does Smart Click Media offer?",
+        "answer": "We offer %d services and manage advertising on %d ad platforms. The six core services are digital marketing strategy, website development, SEO, AEO (AI search optimisation), paid ads and Google Analytics tracking. Specialist services cover social media, local SEO, e-commerce, email and WhatsApp marketing, lead generation and CRM, conversion optimisation, content marketing, and hosting and maintenance." % (len(SERVICES), len(AD_PLATFORMS)),
+    },
+    "portfolio/": {
+        "title": "Digital Marketing Portfolio: Example Projects in Zimbabwe",
+        "description": "Example website, SEO, AI search and paid ads projects that show how Smart Click Media in Harare would plan and deliver work for Zimbabwean businesses.",
+    },
+    "insights/": {
+        "title": "Digital Marketing Guides for Zimbabwean Businesses",
+        "description": "Plain-English guides from Smart Click Media on SEO, AI search, paid ads, Google Analytics, WhatsApp marketing and websites for businesses in Zimbabwe.",
+    },
+    "locations/": {
+        "title": "Digital Marketing Across Zimbabwe | Areas We Serve",
+        "description": "Smart Click Media serves businesses in Bulawayo, Mutare, Gweru, Victoria Falls, Masvingo and every province of Zimbabwe from its base in Harare. Open 24/7.",
+        "answer_q": "Which parts of Zimbabwe does Smart Click Media serve?",
+        "answer": "We're based in Harare and can work with businesses in all ten provinces, from Bulawayo, Mutare and Gweru to Masvingo and Victoria Falls. Most of the work happens online, on WhatsApp, by phone and on video calls, and campaigns can be aimed at any town or province, or at Zimbabweans living abroad.",
+    },
+    "about/": {
+        "title": "About Smart Click Media | Digital Marketing Agency, Harare",
+        "description": "Smart Click Media is a Harare digital marketing agency, open 24/7, helping businesses across Zimbabwe grow with SEO, AEO, paid ads, analytics and websites.",
+        "answer_q": "Who is Smart Click Media?",
+        "answer": "Smart Click Media is a digital marketing agency based in Harare, Zimbabwe. We help start-ups, small businesses and established companies across the country, and brands reaching Zimbabweans abroad, get found online and win customers through SEO, AI search, paid ads, websites, analytics and social media. We're open 24/7 on 0771 269 979.",
+    },
+    "industries/": {
+        "title": "Industries We Serve | Digital Marketing in Zimbabwe",
+        "description": "Digital marketing for retail, tourism, real estate, schools, healthcare, agriculture, mining, solar, NGOs and more across Zimbabwe, from Smart Click Media.",
+        "answer_q": "Which industries does Smart Click Media work with?",
+        "answer": "We can plan and run marketing for retail and e-commerce, tourism and hospitality, real estate and construction, education, healthcare, professional services, agriculture, automotive, mining, food and beverage, solar and energy, and NGOs. Each sector buys differently, so we choose the channels, messages and timing that suit its customers, including Zimbabweans buying from abroad.",
+    },
+    "faq/": {
+        "title": "Digital Marketing FAQs for Zimbabwe | Smart Click Media",
+        "description": "Answers to common questions about Smart Click Media and about SEO, AEO, paid ads, Google Analytics, websites and digital marketing for businesses in Zimbabwe.",
+    },
+    "contact/": {
+        "title": "Contact Smart Click Media | Call 0771 269 979, Open 24/7",
+        "description": "Contact Smart Click Media in Harare, Zimbabwe. Open 24/7: call or WhatsApp 0771 269 979 or email info@smartclick.co.zw for a free strategy session.",
+        "answer_q": "How do I contact Smart Click Media?",
+        "answer": "Call or WhatsApp 0771 269 979 (+263 77 126 9979), or email info@smartclick.co.zw. We're open 24 hours a day, 7 days a week. You can also fill in the form on this page: it opens WhatsApp or your email app with your details filled in, ready for you to send.",
+    },
+    "privacy-policy/": {
+        "title": "Privacy Policy | Smart Click Media, Harare, Zimbabwe",
+        "description": "How Smart Click Media, a digital marketing agency in Harare, handles personal information from website visitors, enquiries and clients, and your choices.",
+    },
+    "terms/": {
+        "title": "Terms of Service | Smart Click Media, Harare, Zimbabwe",
+        "description": "The terms for using the Smart Click Media website: how to read its information and example projects, third-party platforms, results, liability and the law.",
+    },
+}
