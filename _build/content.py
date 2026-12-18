@@ -157,7 +157,7 @@ SERVICES = [
         "name": "Digital Marketing",
         "menu": "One growth plan across every channel",
         "icon": "target",
-        "description": "Digital marketing strategy and management in Zimbabwe: one plan across search, social, ads, email and your website, judged on enquiries and sales.",
+        "description": "Digital marketing strategy and management: one plan across search, social, ads, email and your website, judged on enquiries and sales. Call 0771 269 979.",
         "core": True,
         "short": "One joined-up growth plan across search, social, ads, email and your website, built around sales, not likes.",
         "title": "Digital Marketing Strategy & Management in Zimbabwe",
@@ -776,11 +776,11 @@ INDUSTRY_PAGES = _load("industries.json")   # industries/<slug>/ sector pages
 PAGE_META = {
     "": {
         "title": "Digital Marketing Agency in Harare, Zimbabwe | Smart Click",
-        "description": "Smart Click Media is a Harare digital marketing agency for all of Zimbabwe, open 24/7: SEO, AI search, paid ads, analytics and websites. Call 0771 269 979.",
+        "description": "Harare digital marketing agency for all of Zimbabwe, open 24/7: SEO, AEO, Google, Meta, YouTube and LinkedIn ads, analytics and websites. Call 0771 269 979.",
     },
     "services/": {
         "title": "Digital Marketing Services in Zimbabwe",
-        "description": "Digital marketing services in Zimbabwe from Smart Click Media, Harare: SEO, AEO, paid ads, Google Analytics, websites, social media and WhatsApp marketing.",
+        "description": "SEO, AEO, paid ads on the major platforms, Google Analytics, websites, social media, e-commerce and WhatsApp marketing from Smart Click Media in Harare.",
         "answer_q": "Which digital marketing services does Smart Click Media offer?",
         "answer": "We offer %d services and manage advertising on %d ad platforms. The six core services are digital marketing strategy, website development, SEO, AEO (AI search optimisation), paid ads and Google Analytics tracking. Specialist services cover social media, local SEO, e-commerce, email and WhatsApp marketing, lead generation and CRM, conversion optimisation, content marketing, and hosting and maintenance." % (len(SERVICES), len(AD_PLATFORMS)),
     },

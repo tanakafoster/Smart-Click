@@ -1643,7 +1643,7 @@ def build_404():
   <div class="btn-row"><a class="btn btn-primary" href="{r}index.html">Back to home</a><a class="btn btn-outline" href="{r}services/index.html">View services</a></div>
   <p class="lead" style="margin:28px auto 0">Popular pages: <a href="{r}services/seo/index.html">SEO</a> · <a href="{r}services/website-development/index.html">website design</a> · <a href="{r}services/paid-ads/index.html">paid ads</a> · <a href="{r}insights/index.html">guides</a> · <a href="{r}contact/index.html">contact us</a></p>
 </div></section>"""
-    page("404.html", "Page not found | Smart Click Media", "Sorry, this page doesn't exist or has moved. Find our digital marketing services, guides and contact details instead.",
+    page("404.html", "Page not found | Smart Click Media", "Page not found. Sorry, this page doesn't exist or has moved. Find our digital marketing services, guides and contact details instead.",
          body, "", index=False, share=DEFAULT_SHARE)
 
 
