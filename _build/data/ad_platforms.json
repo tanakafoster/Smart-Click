@@ -173,7 +173,7 @@
    "google-analytics"
   ],
   "answer_q": "What is Microsoft Advertising (Bing Ads)?",
-  "answer": "Microsoft Advertising, formerly Bing Ads, shows search ads on Bing and on partner sites such as Yahoo, AOL and DuckDuckGo, and eligible campaigns can appear in Microsoft Copilot. It reaches people who search outside Google, so we run it alongside your Google Ads. We confirm the account set-up and billing route for Zimbabwe-based businesses with Microsoft before launch."
+  "answer": "Microsoft Advertising, formerly Bing Ads, shows search ads on Bing and on partner sites such as Yahoo, AOL and DuckDuckGo, and eligible campaigns can appear in Microsoft Copilot. Campaigns that already work on Google can be imported and tuned, and Microsoft's UET tag tracks enquiries, phone taps and WhatsApp clicks. We confirm the account set-up and billing route for Zimbabwe-based businesses with Microsoft before launch."
  },
  {
   "slug": "chatgpt-ads",
@@ -350,7 +350,7 @@
    "content-marketing"
   ],
   "answer_q": "Who should use YouTube ads in Zimbabwe?",
-  "answer": "YouTube ads suit businesses with something worth showing, such as lodges, schools, property developments, solar installations and restaurants. They're bought through Google Ads and can reach viewers in Zimbabwe and in diaspora markets such as South Africa, the UK, the US and Australia. We plan, script and run the campaigns, then track whether viewers visit, call, message or buy."
+  "answer": "Any business whose product is easier to show than describe: a lodge's view, a school's grounds, a finished solar installation or a busy restaurant. Skippable in-stream, Shorts, in-feed and bumper ads reach viewers in Zimbabwe and in diaspora markets, and on cost-per-view bidding a quick skip costs nothing. We judge campaigns on the visits, calls and WhatsApp chats that follow."
  },
  {
   "slug": "programmatic-display",
@@ -526,7 +526,7 @@
    "google-analytics"
   ],
   "answer_q": "Why advertise on Facebook and Instagram in Zimbabwe?",
-  "answer": "Facebook and Instagram are where many Zimbabweans discover local businesses, compare prices and send a first message, so Meta ads suit shops, restaurants, salons, schools, solar installers, car dealers and online stores. We build campaigns in Meta Ads Manager, choose the objective, audience, placements and creative for each goal, and track the forms, chats and sales each ad brings in."
+  "answer": "Because many Zimbabweans already use them to find businesses and make first contact. Businesses based in Zimbabwe can run Meta ads for customers at home and abroad, and lead forms or ads that open a WhatsApp or Messenger chat work even without a website. A campaign built in Ads Manager, rather than a boosted post, shows what each ad brings in."
  },
  {
   "slug": "whatsapp-ads",
@@ -703,7 +703,7 @@
    "youtube-ads"
   ],
   "answer_q": "Can a Zimbabwean brand run TikTok ads for diaspora markets?",
-  "answer": "Yes, through the right account. TikTok doesn't offer self-serve ad accounts to businesses registered in Zimbabwe, so we run TikTok campaigns for diaspora and international brands through an ad account the business holds in a supported country such as South Africa, the UK, the US or Australia. We don't currently offer TikTok ads aimed at people in Zimbabwe."
+  "answer": "Not from a business registered only in Zimbabwe: TikTok doesn't offer self-serve ad accounts there. If your brand also has a company genuinely registered in a supported country, such as South Africa, the UK, the US or Australia, we can run diaspora campaigns from an ad account in that company's name. We never suggest registering abroad just to get access, and we don't currently offer TikTok ads aimed at Zimbabwe."
  },
  {
   "slug": "linkedin-ads",

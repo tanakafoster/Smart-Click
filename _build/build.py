@@ -289,7 +289,7 @@ def org_schema():
         "alternateName": "Smart Click",
         "url": C.SITE_URL + "/",
         "logo": {"@type": "ImageObject", "url": C.SITE_URL + "/assets/img/logo-512.png", "width": 512, "height": 512},
-        "image": C.SITE_URL + "/assets/img/og-image.png",
+        "image": C.SITE_URL + "/assets/img/og-image.jpg",
         "telephone": C.PHONE_INTL,
         "email": C.EMAIL,
         "description": "Digital marketing agency in Harare, Zimbabwe offering digital marketing, website development, SEO, AEO, paid ads across the major platforms, Google Analytics, social media and e-commerce to businesses across Zimbabwe.",
@@ -381,7 +381,7 @@ def hero_photo(url_path):
     return '<figure class="ph-photo">%s</figure>' % photo_img(page_photo_key(url_path), lazy=False, sizes=HERO_SIZES)
 
 
-DEFAULT_SHARE = ("assets/img/og-image.png", "Smart Click Media, digital marketing agency in Harare, Zimbabwe. Call or WhatsApp 0771 269 979.")
+DEFAULT_SHARE = ("assets/img/og-image.jpg", "Smart Click Media, digital marketing agency in Harare, Zimbabwe. Call or WhatsApp 0771 269 979.")
 
 
 def share_image(url_path, has_photo):
@@ -1011,7 +1011,9 @@ def guides_section(slug, heading=None, bg=""):
     <div class="center"><span class="eyebrow">Keep reading</span><h2>{{h}}</h2></div>
     <div class="grid {{cols}}" style="margin-top:40px">{{cards}}</div>
   </div>
-</section>""", bg=bg, h=heading or "Guides and industry pages on this topic", cols=cols, cards=cards)
+</section>""", bg=bg, cols=cols, cards=cards,
+             h=heading or ("Guides and industry pages on this topic" if arts and inds else
+                           "Industry pages on this topic" if inds else "Guides on this topic"))
 
 
 def build_services_index():

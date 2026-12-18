@@ -515,7 +515,7 @@ SERVICES = [
         "short": "Newsletters, lead nurturing and automated WhatsApp and email flows that follow up every lead for you.",
         "title": "Email Marketing & WhatsApp Marketing Automation | Zimbabwe",
         "answer_q": "How do email and WhatsApp marketing help you follow up leads?",
-        "answer": "Most leads aren't ready to buy the first time they get in touch. Automated email and WhatsApp messages keep you in mind, answer common questions and nudge people towards a decision, without your team chasing each one by hand. We set up the sequences, newsletters and WhatsApp Business tools, and only message people who have opted in.",
+        "answer": "They follow up for you. Email sequences, newsletters and abandoned-cart reminders, plus WhatsApp Business greetings, quick replies, catalogues and broadcast lists, keep in touch with each lead until they're ready to buy. We set them up in tools such as Mailchimp, Brevo or Klaviyo and only message people who have opted in.",
         "h1": "Follow up with every lead, <span class=\"hl\">automatically</span>",
         "intro": "Most leads aren't ready to buy the first time they contact you. Email and WhatsApp automations keep you top of mind, answer common questions and nudge people towards a sale, without your team chasing every single one by hand.",
         "problems": [
@@ -620,7 +620,7 @@ SERVICES = [
             ("What's a good conversion rate?", "It varies by industry and offer, but many sites convert only 1 to 3 per cent of visitors. Small improvements to that number can make a big difference to revenue."),
             ("Do I need lots of traffic for CRO?", "A/B testing works best with steady traffic, but smaller sites still gain from UX audits and simple, well-tested fixes."),
             ("How long does an A/B test take?", "Long enough to collect a fair amount of data across full weeks, usually at least two, so the result isn't down to chance or one busy weekend. Sites with less traffic need longer tests or bolder changes, which is why we sometimes recommend simple, well-reasoned fixes instead of formal tests."),
-            ("Will CRO help my paid ads?", "Yes. You pay for each ad click whether or not the visitor gets in touch, so landing pages that turn more clicks into enquiries make every dollar of ad spend go further. That's why we often look at your landing pages before recommending a bigger ad budget."),
+            ("Will CRO help my paid ads?", "Yes. Your ad spend pays to bring visitors to your landing page whether or not they get in touch, so pages that turn more of them into enquiries make every dollar of ad spend go further. That's why we often look at your landing pages before recommending a bigger ad budget."),
         ],
         "related": ["website-development", "google-analytics", "paid-ads"],
     },
