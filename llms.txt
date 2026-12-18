@@ -43,6 +43,14 @@
 - [TikTok Ads](https://smartclick.co.zw/services/paid-ads/tiktok-ads/): TikTok video ads for diaspora and international campaigns, run through an ad account registered in a supported country such as South Africa or the UK.
 - [LinkedIn Ads](https://smartclick.co.zw/services/paid-ads/linkedin-ads/): LinkedIn Sponsored Content, Conversation Ads and Lead Gen Forms for B2B, recruitment, education and professional services.
 
+## Industries
+
+- [Real estate & construction](https://smartclick.co.zw/industries/real-estate/): Marketing for developers, estate agents and builders that earns buyers' trust at home and abroad and follows up every enquiry.
+- [Solar & energy](https://smartclick.co.zw/industries/solar/): Solar company marketing in Zimbabwe: Google Ads, Google Maps, Facebook and WhatsApp follow-up, judged on qualified quote requests.
+- [Tourism & hospitality](https://smartclick.co.zw/industries/tourism-hospitality/): Marketing for lodges, hotels, safari and activity operators in Zimbabwe, aimed at more direct bookings from travellers at home and abroad.
+- [Schools & colleges](https://smartclick.co.zw/industries/schools/): Enrolment marketing for private schools, colleges and training centres in Zimbabwe: admissions pages, ads, Google Maps and WhatsApp follow-up.
+- [All industries](https://smartclick.co.zw/industries/): every sector we work with
+
 ## Insights
 
 - [What is AEO? Answer engine optimisation explained for Zimbabwean businesses](https://smartclick.co.zw/insights/what-is-aeo/): What AEO is, how ChatGPT, Gemini, Copilot, Perplexity and Google's AI choose their sources, and a practical checklist for Zimbabwean businesses.
@@ -51,6 +59,12 @@
 - [Click-to-WhatsApp ads: a practical guide for Zimbabwean businesses](https://smartclick.co.zw/insights/click-to-whatsapp-ads-guide/): How to run Click-to-WhatsApp ads in Zimbabwe: app or Platform, linking accounts, objectives, pre-filled messages, fast replies, tracking and costs.
 - [How to get your Zimbabwean business on Google Maps and rank locally](https://smartclick.co.zw/insights/local-seo-zimbabwe-google-maps/): A step-by-step guide to getting your Zimbabwean business onto Google Maps: profile set-up, verification, categories, reviews, listings and tracking.
 - [Marketing to Zimbabweans abroad: a practical guide for local businesses](https://smartclick.co.zw/insights/marketing-to-zimbabwean-diaspora/): How Zimbabwean businesses can sell to Zimbabweans abroad: what they buy, building trust, clear payment, WhatsApp sales, ad targeting and timing.
+- [How to advertise on Facebook in Zimbabwe (and on Instagram): a step-by-step guide](https://smartclick.co.zw/insights/how-to-advertise-on-facebook-zimbabwe/): Set up and run Facebook and Instagram ads from Zimbabwe: the accounts you need, boosting or Ads Manager, targeting, budgets, paying Meta and tracking results.
+- [WhatsApp Business API in Zimbabwe: how to get it and what it costs](https://smartclick.co.zw/insights/whatsapp-business-api-zimbabwe/): When to move from the WhatsApp Business app to the API, what you need to sign up, how Meta charges for +263 numbers, the rules to follow and how to pick a provider.
+- [How to sell online in Zimbabwe: a practical guide for small businesses](https://smartclick.co.zw/insights/how-to-sell-online-zimbabwe/): A practical plan for selling online in Zimbabwe, from a WhatsApp catalogue to your own store: payment, delivery, trust, customers, profit and the legal basics.
+- [How to accept online payments in Zimbabwe: EcoCash, other mobile money and cards](https://smartclick.co.zw/insights/accept-online-payments-zimbabwe/): Your options for taking EcoCash, other mobile money and card payments on your website, how to compare gateways, what to prepare, and how to test before you launch.
+- [Digital marketing for small businesses in Zimbabwe: a practical starter plan](https://smartclick.co.zw/insights/digital-marketing-small-business-zimbabwe/): A realistic plan for Zimbabwean small businesses short on time and money: free set-up first, then a simple website, reviews, small ad tests and tracking.
+- [SEO vs Google Ads: which should your business fund first?](https://smartclick.co.zw/insights/seo-vs-google-ads/): How SEO and Google Ads differ for Zimbabwean businesses on speed, cost, control and staying power, what to fund first in five situations, and how to measure both.
 
 ## Areas we serve
 

@@ -17,11 +17,31 @@
  },
  "https://smartclick.co.zw/industries/": {
   "date": "2026-12-18",
-  "hash": "62d89d5e71b4fed2c502cc63b218a31d"
+  "hash": "37a4d4c33c1c77f07e012a5696fe20fb"
+ },
+ "https://smartclick.co.zw/industries/real-estate/": {
+  "date": "2026-12-18",
+  "hash": "6e98737219b963268929f30b5b9c575f"
+ },
+ "https://smartclick.co.zw/industries/schools/": {
+  "date": "2026-12-18",
+  "hash": "6542e1483587ae2d7cb78dc6fbd5724f"
+ },
+ "https://smartclick.co.zw/industries/solar/": {
+  "date": "2026-12-18",
+  "hash": "8a34cddc1796912f93895af18f584774"
+ },
+ "https://smartclick.co.zw/industries/tourism-hospitality/": {
+  "date": "2026-12-18",
+  "hash": "cb4fffdf880adecb030af2e611407691"
  },
  "https://smartclick.co.zw/insights/": {
   "date": "2026-12-18",
-  "hash": "e2368b34b9effb6d8e2e4bf5b3877f80"
+  "hash": "1cb2a5fa1d9a59e5368f170963290e5d"
+ },
+ "https://smartclick.co.zw/insights/accept-online-payments-zimbabwe/": {
+  "date": "2026-12-18",
+  "hash": "36971480465700a73cefffc412ccf1eb"
  },
  "https://smartclick.co.zw/insights/chatgpt-ads-explained/": {
   "date": "2026-12-18",
@@ -31,9 +51,21 @@
   "date": "2026-12-18",
   "hash": "d872c73d440e62ed891c3ca6575853d4"
  },
+ "https://smartclick.co.zw/insights/digital-marketing-small-business-zimbabwe/": {
+  "date": "2026-12-18",
+  "hash": "1a5196cb5ee882ef82ed85c4f8598535"
+ },
  "https://smartclick.co.zw/insights/google-analytics-4-checklist/": {
   "date": "2026-12-18",
   "hash": "915a99a22c2a2721af07ab0680a204e6"
+ },
+ "https://smartclick.co.zw/insights/how-to-advertise-on-facebook-zimbabwe/": {
+  "date": "2026-12-18",
+  "hash": "44c7ce1046b16caac46b82581d9d181e"
+ },
+ "https://smartclick.co.zw/insights/how-to-sell-online-zimbabwe/": {
+  "date": "2026-12-18",
+  "hash": "57c856f8541ee6d057534558736ba31c"
  },
  "https://smartclick.co.zw/insights/local-seo-zimbabwe-google-maps/": {
   "date": "2026-12-18",
@@ -43,9 +75,17 @@
   "date": "2026-12-18",
   "hash": "f7efcce496ed22ace9c3df46edff5858"
  },
+ "https://smartclick.co.zw/insights/seo-vs-google-ads/": {
+  "date": "2026-12-18",
+  "hash": "948d6b69fbc870fdedff70516784a7fc"
+ },
  "https://smartclick.co.zw/insights/what-is-aeo/": {
   "date": "2026-12-18",
   "hash": "2c2e925e9da226352dd00a8ffed96ea7"
+ },
+ "https://smartclick.co.zw/insights/whatsapp-business-api-zimbabwe/": {
+  "date": "2026-12-18",
+  "hash": "3a9147941960fd72976d6453e7f0c6b6"
  },
  "https://smartclick.co.zw/locations/": {
   "date": "2026-12-18",
@@ -53,7 +93,7 @@
  },
  "https://smartclick.co.zw/locations/bulawayo/": {
   "date": "2026-12-18",
-  "hash": "1350160c608370cc6febd28589dffb9f"
+  "hash": "0f3bfd7f04560ecec8a897bb331a190e"
  },
  "https://smartclick.co.zw/locations/gweru/": {
   "date": "2026-12-18",
@@ -69,19 +109,19 @@
  },
  "https://smartclick.co.zw/locations/victoria-falls/": {
   "date": "2026-12-18",
-  "hash": "0de6b6423f3874f0a55b690ddd2b5ab8"
+  "hash": "64eb9d2968803b722d19c5f0ae285a12"
  },
  "https://smartclick.co.zw/portfolio/": {
   "date": "2026-12-18",
-  "hash": "f7fcf1c7ce0b2bcdd835ea3489e50012"
+  "hash": "96a80dcad276d4b6dd843ff4ce11fd15"
  },
  "https://smartclick.co.zw/portfolio/bulawayo-private-school-enrolment-campaign/": {
   "date": "2026-12-18",
-  "hash": "9339b185bd144fa3b572fcc1b8108e8c"
+  "hash": "aa5bdee4ed24dacd122a448e95867f37"
  },
  "https://smartclick.co.zw/portfolio/diaspora-grocery-hamper-store-ecommerce/": {
   "date": "2026-12-18",
-  "hash": "4a84002db5b622dd42f0384f77c30ecc"
+  "hash": "5a74ed1f3e710512d3fed82425bdd3f8"
  },
  "https://smartclick.co.zw/portfolio/harare-accounting-firm-b2b-lead-generation/": {
   "date": "2026-12-18",
@@ -89,7 +129,7 @@
  },
  "https://smartclick.co.zw/portfolio/harare-solar-installer-website-google-ads/": {
   "date": "2026-12-18",
-  "hash": "82efb5b5b09e3b6566970b15613d01a4"
+  "hash": "247270382ad471b613919284a5594cde"
  },
  "https://smartclick.co.zw/portfolio/mutare-agricultural-supplier-local-seo/": {
   "date": "2026-12-18",
@@ -97,7 +137,7 @@
  },
  "https://smartclick.co.zw/portfolio/victoria-falls-lodge-direct-bookings/": {
   "date": "2026-12-18",
-  "hash": "10e4afd90f184e81a8eaad774b79249c"
+  "hash": "8cca6e2d811438da3caaff0855c5ff42"
  },
  "https://smartclick.co.zw/privacy-policy/": {
   "date": "2026-12-18",
@@ -105,7 +145,7 @@
  },
  "https://smartclick.co.zw/services/": {
   "date": "2026-12-18",
-  "hash": "948101aa7fe6d78a51b0f919950d4e0e"
+  "hash": "4f5d46955125f1d612ce24cc3cce688f"
  },
  "https://smartclick.co.zw/services/aeo/": {
   "date": "2026-12-18",
@@ -117,19 +157,19 @@
  },
  "https://smartclick.co.zw/services/cro/": {
   "date": "2026-12-18",
-  "hash": "5d34b2855a9550c0f76718ae3d128bc6"
+  "hash": "c122474e3f9c499fca4e23a32b86c98a"
  },
  "https://smartclick.co.zw/services/digital-marketing/": {
   "date": "2026-12-18",
-  "hash": "c88bfddc979b47c4bbf3e9018638144f"
+  "hash": "2933f9e19f05bca616243dfac9d4c912"
  },
  "https://smartclick.co.zw/services/ecommerce/": {
   "date": "2026-12-18",
-  "hash": "5bd327555201a8f834bd30b1f693a4f7"
+  "hash": "1a317836d85235be6427f2c3ab13ea0a"
  },
  "https://smartclick.co.zw/services/email-whatsapp-marketing/": {
   "date": "2026-12-18",
-  "hash": "ddf4b254a62f2700e0f78b69f9621511"
+  "hash": "4475dd935801660d2f6c36c7bed1c561"
  },
  "https://smartclick.co.zw/services/google-analytics/": {
   "date": "2026-12-18",
@@ -141,15 +181,15 @@
  },
  "https://smartclick.co.zw/services/lead-generation-crm/": {
   "date": "2026-12-18",
-  "hash": "f8b4d93ef1eb310fed1df2941d05dbbf"
+  "hash": "7eacc25747c5ed52bf300f512ec3a1e8"
  },
  "https://smartclick.co.zw/services/local-seo/": {
   "date": "2026-12-18",
-  "hash": "50f8e159adb1c33a3b623bfc6625d384"
+  "hash": "a2f714358b52f7a2003b824151d19e58"
  },
  "https://smartclick.co.zw/services/paid-ads/": {
   "date": "2026-12-18",
-  "hash": "18d1d3cb98123faee9053456b8e4295c"
+  "hash": "b643400fa869b1af72050deb190f6eb1"
  },
  "https://smartclick.co.zw/services/paid-ads/chatgpt-ads/": {
   "date": "2026-12-18",
@@ -157,7 +197,7 @@
  },
  "https://smartclick.co.zw/services/paid-ads/google-ads/": {
   "date": "2026-12-18",
-  "hash": "f01b1f675901c578c7257996c76c27fb"
+  "hash": "a6c00dd909a199c811d3f294a0f5436e"
  },
  "https://smartclick.co.zw/services/paid-ads/linkedin-ads/": {
   "date": "2026-12-18",
@@ -165,7 +205,7 @@
  },
  "https://smartclick.co.zw/services/paid-ads/meta-ads/": {
   "date": "2026-12-18",
-  "hash": "ce86dd2726063dd20890eadb091b6305"
+  "hash": "fc0973f1d1b41c6e689e6e29c565529a"
  },
  "https://smartclick.co.zw/services/paid-ads/microsoft-ads/": {
   "date": "2026-12-18",
@@ -181,7 +221,7 @@
  },
  "https://smartclick.co.zw/services/paid-ads/whatsapp-ads/": {
   "date": "2026-12-18",
-  "hash": "6d08ce0285edfffcf4077e85c8d74148"
+  "hash": "9730f4871d33e04c275638dce875f013"
  },
  "https://smartclick.co.zw/services/paid-ads/youtube-ads/": {
   "date": "2026-12-18",
@@ -189,15 +229,15 @@
  },
  "https://smartclick.co.zw/services/seo/": {
   "date": "2026-12-18",
-  "hash": "ef1561da5ef78f7662c1b607bd1b7fc9"
+  "hash": "b05e2c58b5d1248e9436c5f4fc881b8d"
  },
  "https://smartclick.co.zw/services/social-media/": {
   "date": "2026-12-18",
-  "hash": "5926e76efb9e5e48e029bb60a47fcd69"
+  "hash": "73cd4c3c97b44ae146acfd6c3a069538"
  },
  "https://smartclick.co.zw/services/website-development/": {
   "date": "2026-12-18",
-  "hash": "e3aadb5090c1deece00e9a60d9464144"
+  "hash": "0b8fc6348edf7ba2dca742c3da261b29"
  },
  "https://smartclick.co.zw/terms/": {
   "date": "2026-12-18",

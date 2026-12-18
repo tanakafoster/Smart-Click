@@ -1002,18 +1002,29 @@ def guides_section(slug, heading=None, bg=""):
     arts, inds = guides_for(slug)
     if not arts and not inds:
         return ""
-    cards = "".join(card_for(x) for x in inds) + "".join(article_card(ARTICLE_BY[x]) for x in arts)
-    n = len(arts) + len(inds)
-    cols = "grid-2" if n in (2, 4) else "grid-3"
+    art_cards = "".join(article_card(ARTICLE_BY[x]) for x in arts)
+    ind_cards = "".join(card_for(x) for x in inds)
+    block = """
+    <div class="center"{{top}}><span class="eyebrow">{{eyebrow}}</span><h2>{{h}}</h2></div>
+    <div class="grid {{cols}}" style="margin-top:40px">{{cards}}</div>"""
+
+    def cols(n):
+        return "grid-2" if n in (2, 4) else "grid-3"
+    if heading or not (arts and inds):
+        # one grid under the page's own heading, or under a heading that names what the cards are
+        n = len(arts) + len(inds)
+        inner = T(block, top="", eyebrow="Keep reading", cols=cols(n), cards=ind_cards + art_cards,
+                  h=heading or ("Industry pages on this topic" if inds else "Guides on this topic"))
+    else:
+        # guides and industry pages: each under its own heading
+        inner = (T(block, top="", eyebrow="Keep reading", h="Guides on this topic", cols=cols(len(arts)), cards=art_cards) +
+                 T(block, top=' style="margin-top:64px"', eyebrow="By industry", h="Industry pages on this topic",
+                   cols=cols(len(inds)), cards=ind_cards))
     return T("""
 <section class="section{{bg}}">
-  <div class="container">
-    <div class="center"><span class="eyebrow">Keep reading</span><h2>{{h}}</h2></div>
-    <div class="grid {{cols}}" style="margin-top:40px">{{cards}}</div>
+  <div class="container">{{inner}}
   </div>
-</section>""", bg=bg, cols=cols, cards=cards,
-             h=heading or ("Guides and industry pages on this topic" if arts and inds else
-                           "Industry pages on this topic" if inds else "Guides on this topic"))
+</section>""", bg=bg, inner=inner)
 
 
 def build_services_index():

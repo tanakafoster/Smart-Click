@@ -122,6 +122,16 @@ PAGE_PHOTOS = {
     "locations/masvingo/": "town-business",
     "locations/mutare/": "agri",
     "locations/victoria-falls/": "lodge",
+    "industries/real-estate/": "harare-office",
+    "industries/solar/": "solar",
+    "industries/tourism-hospitality/": "lodge",
+    "industries/schools/": "school",
+    "insights/how-to-advertise-on-facebook-zimbabwe/": "social-content",
+    "insights/whatsapp-business-api-zimbabwe/": "whatsapp-chat",
+    "insights/how-to-sell-online-zimbabwe/": "ecommerce",
+    "insights/accept-online-payments-zimbabwe/": "devices",
+    "insights/digital-marketing-small-business-zimbabwe/": "town-business",
+    "insights/seo-vs-google-ads/": "seo",
 }
 # The home page keeps its own hero and shows this row of pictures under "What we do":
 # (picture key, label, service page it links to)
