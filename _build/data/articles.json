@@ -47,7 +47,11 @@
    "https://llmstxt.org/"
   ],
   "answer_q": "What is answer engine optimisation (AEO)?",
-  "answer": "AEO is the work of making sure AI tools such as ChatGPT, Gemini, Microsoft Copilot, Perplexity and Google's AI Overviews can find your business, describe it accurately and have good reason to mention it. It builds on SEO and local SEO: facts that match everywhere, a good reputation on other websites, pages that answer real questions and nothing blocking AI crawlers."
+  "answer": "AEO is the work of making sure AI tools such as ChatGPT, Gemini, Microsoft Copilot, Perplexity and Google's AI Overviews can find your business, describe it accurately and have good reason to mention it. It builds on SEO and local SEO: facts that match everywhere, a good reputation on other websites, pages that answer real questions and nothing blocking AI crawlers.",
+  "more": [
+   "digital-marketing-small-business-zimbabwe",
+   "seo-vs-google-ads"
+  ]
  },
  {
   "slug": "chatgpt-ads-explained",
@@ -80,7 +84,11 @@
    "google-ads"
   ],
   "answer_q": "Should a Zimbabwean business advertise on ChatGPT?",
-  "answer": "Not yet, if your business is registered only in Zimbabwe. As of November 2026, OpenAI doesn't sell ChatGPT ads to Zimbabwe-registered businesses or show them to people in Zimbabwe. Diaspora brands registered in an eligible country can buy them. Everyone else can prepare now, with tracking, landing pages and AEO work that helps ChatGPT describe the business correctly in its answers."
+  "answer": "Not yet, if your business is registered only in Zimbabwe. As of November 2026, OpenAI doesn't sell ChatGPT ads to Zimbabwe-registered businesses or show them to people in Zimbabwe. Diaspora brands registered in an eligible country can buy them. Everyone else can prepare now, with tracking, landing pages and AEO work that helps ChatGPT describe the business correctly in its answers.",
+  "more": [
+   "seo-vs-google-ads",
+   "how-to-advertise-on-facebook-zimbabwe"
+  ]
  },
  {
   "slug": "google-analytics-4-checklist",
@@ -144,7 +152,11 @@
    "https://docs.cloud.google.com/looker/docs/studio/connect-to-google-analytics"
   ],
   "answer_q": "What does a proper GA4 set-up include?",
-  "answer": "Beyond the basic install, a proper GA4 set-up has the right time zone and currency, one tag, WhatsApp, call, email and form clicks tracked and marked as key events, your own team filtered out, longer data retention, Google Ads and Search Console linked, e-commerce events for online stores, consent settings where needed, and a dashboard you review every month."
+  "answer": "Beyond the basic install, a proper GA4 set-up has the right time zone and currency, one tag, WhatsApp, call, email and form clicks tracked and marked as key events, your own team filtered out, longer data retention, Google Ads and Search Console linked, e-commerce events for online stores, consent settings where needed, and a dashboard you review every month.",
+  "more": [
+   "seo-vs-google-ads",
+   "how-to-sell-online-zimbabwe"
+  ]
  },
  {
   "slug": "click-to-whatsapp-ads-guide",
@@ -177,7 +189,11 @@
    "meta-ads"
   ],
   "answer_q": "How do Click-to-WhatsApp ads work?",
-  "answer": "A Click-to-WhatsApp ad is a Facebook or Instagram ad with a button that opens a WhatsApp chat with your business, with a message ready to send. You choose the WhatsApp Business app or Platform, connect it to your Facebook Page, pick an objective, write the ad and the pre-filled message, then reply fast and track which chats become sales."
+  "answer": "A Click-to-WhatsApp ad is a Facebook or Instagram ad with a button that opens a WhatsApp chat with your business, with a message ready to send. You choose the WhatsApp Business app or Platform, connect it to your Facebook Page, pick an objective, write the ad and the pre-filled message, then reply fast and track which chats become sales.",
+  "more": [
+   "whatsapp-business-api-zimbabwe",
+   "how-to-advertise-on-facebook-zimbabwe"
+  ]
  },
  {
   "slug": "local-seo-zimbabwe-google-maps",
@@ -210,7 +226,11 @@
    "google-analytics"
   ],
   "answer_q": "How do I get my business on Google Maps?",
-  "answer": "Claim or create a free Google Business Profile, choose accurate categories, decide whether to show an address or a service area, and complete every section with real photos. Then post updates, earn genuine reviews and reply to each one, keep your name, address and phone number the same everywhere, and track the calls and direction requests your listing brings in."
+  "answer": "Claim or create a free Google Business Profile, choose accurate categories, decide whether to show an address or a service area, and complete every section with real photos. Then post updates, earn genuine reviews and reply to each one, keep your name, address and phone number the same everywhere, and track the calls and direction requests your listing brings in.",
+  "more": [
+   "digital-marketing-small-business-zimbabwe",
+   "seo-vs-google-ads"
+  ]
  },
  {
   "slug": "marketing-to-zimbabwean-diaspora",
@@ -243,7 +263,12 @@
    "ecommerce"
   ],
   "answer_q": "How do you market to Zimbabweans living abroad?",
-  "answer": "Remember that two people are involved: the relative abroad who pays, and the family member at home who receives. Build trust on purpose with real photos, clear terms and proof of delivery, and make payment and delivery impossible to misunderstand. Use WhatsApp as your shop counter, target ads by country on Meta and Google, and time campaigns around pay days, school terms and holidays."
+  "answer": "Remember that two people are involved: the relative abroad who pays, and the family member at home who receives. Build trust on purpose with real photos, clear terms and proof of delivery, and make payment and delivery impossible to misunderstand. Use WhatsApp as your shop counter, target ads by country on Meta and Google, and time campaigns around pay days, school terms and holidays.",
+  "more": [
+   "real-estate",
+   "how-to-sell-online-zimbabwe",
+   "accept-online-payments-zimbabwe"
+  ]
  },
  {
   "slug": "how-to-advertise-on-facebook-zimbabwe",

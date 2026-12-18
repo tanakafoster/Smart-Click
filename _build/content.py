@@ -485,7 +485,7 @@ SERVICES = [
         "short": "Online stores with local payments, plus the ads, emails and automations that make them profitable.",
         "title": "E-commerce Website Development & Marketing | Zimbabwe",
         "answer_q": "What does an e-commerce agency do for a Zimbabwean online store?",
-        "answer": "We design and build WooCommerce and Shopify stores for mobile shoppers, connect local payment options such as mobile money and cards, plus international gateways for diaspora buyers, and set up delivery zones. Then we bring in profitable traffic with Shopping and social ads, and use email and WhatsApp automations to turn first orders into repeat orders.",
+        "answer": "We design and build WooCommerce and Shopify stores for mobile shoppers, connect local payment options such as mobile money and cards, plus card payments from diaspora buyers, and set up delivery zones. Then we bring in profitable traffic with Shopping and social ads, and use email and WhatsApp automations to turn first orders into repeat orders.",
         "h1": "Online stores that <span class=\"hl\">sell every day</span>, not just on launch day",
         "intro": "We build online stores for Zimbabwean retailers and brands, connect local and international payment options, and then focus on what really decides success: bringing in profitable traffic and getting customers to come back for a second and third order.",
         "problems": [
