@@ -1721,6 +1721,7 @@ def build_extras():
          "- Portfolio: the projects shown on the website are labelled examples, not past client work",
          "", "## Services", ""]
     L += ["- [%s](%s/services/%s/): %s" % (s["name"], C.SITE_URL, s["slug"], strip_tags(s["short"])) for s in C.SERVICES]
+    L += ["- [All services](%s/services/): every service on one page" % C.SITE_URL]
     if C.AD_PLATFORMS:
         L += ["", "## Paid ads platforms", ""]
         L += ["- [%s](%s/services/paid-ads/%s/): %s" % (p["name"], C.SITE_URL, p["slug"], strip_tags(p["short"])) for p in C.AD_PLATFORMS]
@@ -1731,15 +1732,19 @@ def build_extras():
     if C.ARTICLES:
         L += ["", "## Insights", ""]
         L += ["- [%s](%s/insights/%s/): %s" % (a["title"], C.SITE_URL, a["slug"], a["description"]) for a in C.ARTICLES]
+        L += ["- [All insights](%s/insights/): every guide, newest first" % C.SITE_URL]
     if C.LOCATIONS:
         L += ["", "## Areas we serve", ""]
         L += ["- [%s](%s/locations/%s/)" % (l["city"], C.SITE_URL, l["slug"]) for l in C.LOCATIONS]
+        L += ["- [All areas we serve](%s/locations/): the cities we serve and how we cover all ten provinces" % C.SITE_URL]
     L += ["", "## Company", "",
           "- [About](%s/about/): who we are and how we work" % C.SITE_URL,
           "- [Portfolio](%s/portfolio/): example projects" % C.SITE_URL,
           "- [Industries](%s/industries/): sectors we serve in Zimbabwe" % C.SITE_URL,
           "- [FAQ](%s/faq/): common questions" % C.SITE_URL,
-          "- [Contact](%s/contact/): call or WhatsApp %s, email %s" % (C.SITE_URL, C.PHONE_LOCAL, C.EMAIL), ""]
+          "- [Contact](%s/contact/): call or WhatsApp %s, email %s" % (C.SITE_URL, C.PHONE_LOCAL, C.EMAIL),
+          "- [Privacy policy](%s/privacy-policy/): how we handle personal information" % C.SITE_URL,
+          "- [Terms of service](%s/terms/): the terms for using this website" % C.SITE_URL, ""]
     with open(os.path.join(ROOT, "llms.txt"), "w", encoding="utf-8") as f:
         f.write("\n".join(L))
 

@@ -30,6 +30,7 @@
 - [Conversion Rate Optimisation](https://smartclick.co.zw/services/cro/): UX audits and A/B testing that turn more of your existing visitors into customers.
 - [Content Marketing & Link Building](https://smartclick.co.zw/services/content-marketing/): Articles, guides, video scripts and digital PR that build authority with Google, AI and your buyers.
 - [Hosting, Maintenance & Speed](https://smartclick.co.zw/services/hosting-maintenance/): Secure hosting, backups, updates and speed optimisation to keep your website fast, safe and online.
+- [All services](https://smartclick.co.zw/services/): every service on one page
 
 ## Paid ads platforms
 
@@ -65,6 +66,7 @@
 - [How to accept online payments in Zimbabwe: EcoCash, other mobile money and cards](https://smartclick.co.zw/insights/accept-online-payments-zimbabwe/): Your options for taking EcoCash, other mobile money and card payments on your website, how to compare gateways, what to prepare, and how to test before you launch.
 - [Digital marketing for small businesses in Zimbabwe: a practical starter plan](https://smartclick.co.zw/insights/digital-marketing-small-business-zimbabwe/): A realistic plan for Zimbabwean small businesses short on time and money: free set-up first, then a simple website, reviews, small ad tests and tracking.
 - [SEO vs Google Ads: which should your business fund first?](https://smartclick.co.zw/insights/seo-vs-google-ads/): How SEO and Google Ads differ for Zimbabwean businesses on speed, cost, control and staying power, what to fund first in five situations, and how to measure both.
+- [All insights](https://smartclick.co.zw/insights/): every guide, newest first
 
 ## Areas we serve
 
@@ -73,6 +75,7 @@
 - [Gweru](https://smartclick.co.zw/locations/gweru/)
 - [Victoria Falls](https://smartclick.co.zw/locations/victoria-falls/)
 - [Masvingo](https://smartclick.co.zw/locations/masvingo/)
+- [All areas we serve](https://smartclick.co.zw/locations/): the cities we serve and how we cover all ten provinces
 
 ## Company
 
@@ -81,3 +84,5 @@
 - [Industries](https://smartclick.co.zw/industries/): sectors we serve in Zimbabwe
 - [FAQ](https://smartclick.co.zw/faq/): common questions
 - [Contact](https://smartclick.co.zw/contact/): call or WhatsApp 0771 269 979, email info@smartclick.co.zw
+- [Privacy policy](https://smartclick.co.zw/privacy-policy/): how we handle personal information
+- [Terms of service](https://smartclick.co.zw/terms/): the terms for using this website
