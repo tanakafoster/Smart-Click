@@ -71,6 +71,8 @@ python3 _build/compare.py          # lists any text, link, picture, alt text or 
 
 `check.py` exits with an error if anything is broken; warnings are worth a look. `compare.py` also shows sentences you reworded, so read its list rather than expecting it to be empty after an edit. It counts every copy (deleting one of two identical cards, or a footer link that the menu repeats, is reported) and lists reworded titles and meta descriptions separately for review.
 
+After a push to `main`, once Vercel shows the deployment as ready, run `python3 _build/livecheck.py` (it needs `curl`). It checks that every page and file on the live site is exactly the committed one, that the redirects work (including `http://`, `www.smartclick.co.zw` and `smart-click-phi.vercel.app` sending visitors to `https://smartclick.co.zw`), that missing pages answer 404 with the site's own 404 page, and that the caching and security headers from `vercel.json` are in place. It exits with an error if anything is wrong.
+
 `python3 _build/images.py` (needs Pillow: `pip install Pillow`) makes the 480px and 800px copies of each picture and the 1200x630 share images in `assets/img/og/`. Run it after adding or replacing a picture.
 
 `_build/lastmod.json` remembers a fingerprint of each page, so the `<lastmod>` date in `sitemap.xml` only changes when a page really changes. Commit it with the pages.
