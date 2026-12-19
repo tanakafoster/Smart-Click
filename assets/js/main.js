@@ -100,14 +100,16 @@
     else if (href.indexOf("mailto:") === 0) track("email_click", { link_url: href });
   });
 
-  // Contact form: opens WhatsApp or email with the details filled in (no server needed)
+  // Contact form: opens WhatsApp or email with the details filled in (no server needed).
+  // Without this script the form still works: the browser checks the required fields itself and
+  // its own action opens the visitor's email app with the details in the message.
   each(document.querySelectorAll("form[data-contact-form]"), function (form) {
     var channel = "whatsapp";
+    form.noValidate = true; // the checks below replace the browser's own, with clearer messages
     each(form.querySelectorAll('button[type="submit"]'), function (b) {
       b.addEventListener("click", function () { channel = b.value || "whatsapp"; });
     });
     form.addEventListener("submit", function (e) {
-      e.preventDefault();
       var firstBad = null;
       each(form.querySelectorAll("[required]"), function (f) {
         var bad = !f.value.trim() || (f.type === "email" && f.value && !/^\S+@\S+\.\S+$/.test(f.value));
@@ -119,8 +121,10 @@
         email.setAttribute("aria-invalid", "true");
         if (!firstBad) firstBad = email;
       }
-      if (firstBad) { firstBad.focus(); if (form.reportValidity) form.reportValidity(); return; }
+      if (firstBad) { e.preventDefault(); firstBad.focus(); if (form.reportValidity) form.reportValidity(); return; }
 
+      // Older browsers can't read the form this way, so they send it with the form's own email action
+      if (!window.FormData || !FormData.prototype.forEach) return;
       var data = new FormData(form);
       var lines = ["Hi Smart Click Media, I'd like to enquire about your services."];
       data.forEach(function (value, key) {
@@ -134,6 +138,8 @@
       var url = channel === "email"
         ? "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Website enquiry") + "&body=" + encodeURIComponent(text)
         : "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(text);
+      // Only stop the form's own action once the message is ready, so an error above still lets it send
+      e.preventDefault();
       track("generate_lead", { method: channel });
       if (channel === "email") window.location.href = url;
       else window.open(url, "_blank", "noopener");

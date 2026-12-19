@@ -1553,7 +1553,8 @@ def build_contact():
   <div class="card form-card">
     <h2>Request your free strategy session</h2>
     <p class="form-note">Fill this in, then send it by WhatsApp or email. Your message opens ready to send.</p>
-    <form class="form" data-contact-form novalidate>
+    <noscript><p class="form-note">JavaScript is turned off in your browser, so both buttons open your email app with your details filled in. To use WhatsApp instead, <a href="{{wa}}" target="_blank" rel="noopener">message us on WhatsApp</a> or call <a href="tel:{{tel}}">{{phone}}</a>.</p></noscript>
+    <form class="form" data-contact-form method="post" action="mailto:{{email}}?subject=Website%20enquiry" enctype="text/plain">
       <div class="row">
         <div><label for="f-name">Your name *</label><input id="f-name" name="name" data-label="Name" required autocomplete="name"></div>
         <div><label for="f-company">Business name</label><input id="f-company" name="company" data-label="Business" autocomplete="organization"></div>
