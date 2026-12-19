@@ -123,6 +123,7 @@ The site is hosted on **Vercel**, which is connected to this GitHub repository:
 - `.vercelignore` keeps `_build/` and this README off the live site.
 - `404.html` is used automatically for missing pages, with a 404 status.
 - `vercel.json` sends `/index.html` and `/folder/index.html` to `/` and `/folder/` with a 301 redirect, adds the trailing slash to folder addresses, caches CSS and JS for a year (their links carry a version stamp that changes with the file), fonts for a month and pictures for a week, and adds basic security headers.
+- `vercel.json` also sends every address on `smart-click-phi.vercel.app`, Vercel's own address for the live site, to the same address on `smartclick.co.zw` with a 301 redirect, so search engines and visitors only find one copy of the site. Preview links for pull requests are not affected. If the site ever stops using `smartclick.co.zw` on Vercel, take out the three rules that mention `smart-click-phi.vercel.app` first, or that address will send visitors to a domain that no longer shows the site.
 
 To use `smartclick.co.zw`:
 
@@ -130,5 +131,7 @@ To use `smartclick.co.zw`:
 2. Wherever you manage the domain, add the DNS records Vercel shows you. Leave the email (MX) records as they are.
 
 HTTPS is set up automatically once the records are in place. Also add `www.smartclick.co.zw` and set it to redirect to `smartclick.co.zw`, so the site has one address. Every page's canonical tag, the sitemap and the structured data use `https://smartclick.co.zw`, so search engines will treat that as the real address once it works.
+
+As of 19 December 2026, `smartclick.co.zw` serves the site over HTTPS, `http://` addresses redirect to `https://`, and `www.smartclick.co.zw` leads to `smartclick.co.zw`.
 
 It's a plain static site, so any other host works too (cPanel, Netlify, Cloudflare Pages, GitHub Pages): upload everything except `_build/` and `README.md`, and set `404.html` as the error page. No server or database is needed. The contact form opens WhatsApp (or the visitor's email app) with their details filled in, so enquiries arrive on 0771 269 979 or at info@smartclick.co.zw.

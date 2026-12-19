@@ -2,6 +2,9 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "trailingSlash": true,
   "redirects": [
+    { "source": "/index.html", "has": [{ "type": "host", "value": "smart-click-phi.vercel.app" }], "destination": "https://smartclick.co.zw/", "statusCode": 301 },
+    { "source": "/:path*/index.html", "has": [{ "type": "host", "value": "smart-click-phi.vercel.app" }], "destination": "https://smartclick.co.zw/:path*/", "statusCode": 301 },
+    { "source": "/:path(.*)", "has": [{ "type": "host", "value": "smart-click-phi.vercel.app" }], "destination": "https://smartclick.co.zw/:path", "statusCode": 301 },
     { "source": "/index.html", "destination": "/", "statusCode": 301 },
     { "source": "/:path*/index.html", "destination": "/:path*/", "statusCode": 301 }
   ],
