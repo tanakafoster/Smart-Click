@@ -472,6 +472,9 @@ a.service-card .more { margin-top: auto; padding-top: 16px; align-self: flex-sta
 /* Reveal on scroll (content stays visible without JS; see main.js) */
 .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
 .js .reveal.in { opacity: 1; transform: none; }
+/* Safety net: the script in <head> adds .js-all if main.js has not set up the reveal (it failed to load,
+   stopped on an error, or is still loading after 3 seconds), so no section stays hidden */
+.js.js-all .reveal { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   .js .reveal { opacity: 1; transform: none; transition: none; }
   html { scroll-behavior: auto; }

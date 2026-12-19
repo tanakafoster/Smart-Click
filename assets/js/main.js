@@ -8,6 +8,28 @@
     if (typeof window.gtag === "function") window.gtag("event", name, params || {});
   }
 
+  // Some older phone browsers have no NodeList.forEach, so lists are looped this way
+  function each(list, fn) {
+    Array.prototype.forEach.call(list, fn);
+  }
+
+  // Reveal on scroll (the html.js class is added in <head>, so content is visible without JavaScript).
+  // This runs first, then adds html.js-ok. If it never gets that far (the file fails to load, or an old
+  // browser stops on an error), the script in <head> adds html.js-all, which shows every section.
+  var items = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      each(entries, function (en) {
+        // intersectionRatio covers early versions of IntersectionObserver that had no isIntersecting
+        if (en.isIntersecting || en.intersectionRatio > 0) { en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.08, rootMargin: "0px 0px -40px 0px" });
+    each(items, function (el) { io.observe(el); });
+  } else {
+    each(items, function (el) { el.classList.add("in"); });
+  }
+  document.documentElement.className += " js-ok";
+
   // Mobile menu
   var header = document.querySelector(".site-header");
   var toggle = document.querySelector(".menu-toggle");
@@ -37,7 +59,7 @@
     window.addEventListener("resize", fitMenu);
   }
   // Dropdowns open on first tap on small screens
-  document.querySelectorAll(".has-mega > a").forEach(function (link) {
+  each(document.querySelectorAll(".has-mega > a"), function (link) {
     link.addEventListener("click", function (e) {
       if (window.matchMedia(MOBILE).matches) {
         var li = link.parentElement;
@@ -53,29 +75,16 @@
   var megas = document.querySelectorAll(".has-mega");
   document.addEventListener("keydown", function (e) {
     if (e.key !== "Escape" || window.matchMedia(MOBILE).matches) return;
-    megas.forEach(function (li) {
+    each(megas, function (li) {
       if (!li.matches(":hover, :focus-within")) return;
       li.classList.add("mega-off");
       if (li.contains(document.activeElement)) li.firstElementChild.focus();
     });
   });
-  megas.forEach(function (li) {
+  each(megas, function (li) {
     li.addEventListener("focusout", function (e) { if (!li.contains(e.relatedTarget)) li.classList.remove("mega-off"); });
     li.addEventListener("mouseleave", function () { li.classList.remove("mega-off"); });
   });
-
-  // Reveal on scroll (the html.js class is added in <head>, so content is visible without JavaScript)
-  var items = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
-      });
-    }, { threshold: 0.08, rootMargin: "0px 0px -40px 0px" });
-    items.forEach(function (el) { io.observe(el); });
-  } else {
-    items.forEach(function (el) { el.classList.add("in"); });
-  }
 
   // Footer year
   var y = document.getElementById("year");
@@ -92,15 +101,15 @@
   });
 
   // Contact form: opens WhatsApp or email with the details filled in (no server needed)
-  document.querySelectorAll("form[data-contact-form]").forEach(function (form) {
+  each(document.querySelectorAll("form[data-contact-form]"), function (form) {
     var channel = "whatsapp";
-    form.querySelectorAll('button[type="submit"]').forEach(function (b) {
+    each(form.querySelectorAll('button[type="submit"]'), function (b) {
       b.addEventListener("click", function () { channel = b.value || "whatsapp"; });
     });
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var firstBad = null;
-      form.querySelectorAll("[required]").forEach(function (f) {
+      each(form.querySelectorAll("[required]"), function (f) {
         var bad = !f.value.trim() || (f.type === "email" && f.value && !/^\S+@\S+\.\S+$/.test(f.value));
         f.setAttribute("aria-invalid", bad ? "true" : "false");
         if (bad && !firstBad) firstBad = f;

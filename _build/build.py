@@ -455,7 +455,7 @@ def page(path, title, description, body, active="", schemas=None, root="/", inde
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>document.documentElement.className+=" js"</script>
+<script>(function(d){d.className+=" js";function f(){if(!/(^| )js-(ok|all)( |$)/.test(d.className))d.className+=" js-all"}document.addEventListener("DOMContentLoaded",f);setTimeout(f,3000)})(document.documentElement)</script>
 <title>{{title}}</title>
 <meta name="description" content="{{desc}}">
 <meta name="robots" content="{{robots}}">
